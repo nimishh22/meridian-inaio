@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { effectiveTier } from "@/lib/tier";
+import { effectiveTier, needsSubscriptionSync } from "@/lib/tier";
 import { aiDailyLimit, can, PLANS } from "@/lib/plans";
 
 const future = new Date(Date.now() + 86400000).toISOString();
@@ -42,5 +42,20 @@ describe("plan limits", () => {
   });
   it("prices match the published table", () => {
     expect([PLANS.pro.monthly, PLANS.pro.pass, PLANS.elite.monthly, PLANS.elite.pass]).toEqual([99, 149, 199, 249]);
+  });
+});
+
+describe("missed-renewal safety net", () => {
+  const base = { tier: "pro" as const, source: "subscription" as const, razorpay_subscription_id: "sub_1" };
+  const old = new Date(Date.now() - 3600_000).toISOString();
+  it("re-checks an active subscription whose period has passed", () => {
+    expect(needsSubscriptionSync({ ...base, status: "active", current_period_end: past, updated_at: old })).toBe(true);
+  });
+  it("does not re-check current, cancelled, halted, pass or recently synced rows", () => {
+    expect(needsSubscriptionSync({ ...base, status: "active", current_period_end: future, updated_at: old })).toBe(false);
+    expect(needsSubscriptionSync({ ...base, status: "cancelled", current_period_end: past, updated_at: old })).toBe(false);
+    expect(needsSubscriptionSync({ ...base, status: "halted", current_period_end: past, updated_at: old })).toBe(false);
+    expect(needsSubscriptionSync({ ...base, source: "pass", status: "paid", current_period_end: past, updated_at: old })).toBe(false);
+    expect(needsSubscriptionSync({ ...base, status: "active", current_period_end: past, updated_at: new Date().toISOString() })).toBe(false);
   });
 });

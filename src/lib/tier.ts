@@ -18,3 +18,20 @@ export function effectiveTier(row: EntitlementRow | null | undefined, now: Date 
   if (!end || Number.isNaN(end.getTime()) || end.getTime() <= now.getTime()) return "free";
   return row.tier;
 }
+
+/**
+ * A monthly subscription whose stored period has ended while it was still active means a
+ * renewal webhook may have been missed. Re-check it with Razorpay (at most every 5 minutes)
+ * instead of silently downgrading a paying user.
+ */
+export function needsSubscriptionSync(
+  row: (EntitlementRow & { razorpay_subscription_id?: string | null; updated_at?: string | null }) | null | undefined,
+  now: Date = new Date(),
+): boolean {
+  if (!row || row.source !== "subscription" || !row.razorpay_subscription_id) return false;
+  if (!row.status || !["active", "authenticated", "charged", "pending"].includes(row.status)) return false;
+  const end = row.current_period_end ? new Date(row.current_period_end).getTime() : 0;
+  if (end > now.getTime()) return false;
+  const updated = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+  return now.getTime() - updated > 5 * 60_000;
+}
