@@ -47,6 +47,8 @@ export async function startCheckout(tier: Exclude<Tier, "free">, billing: Billin
       description: d.description,
       ...(d.kind === "order" ? { order_id: d.orderId, amount: d.amount, currency: "INR" } : { subscription_id: d.subscriptionId }),
       prefill: { email: d.email },
+      // One-time passes never need a saved card; skipping "save this card" avoids a failure point.
+      ...(d.kind === "order" ? { remember_customer: false, save: 0 } : {}),
       notes: d.notes,
       theme: { color: "#d9a44b" },
       handler: async (resp: RzpResponse) => {
