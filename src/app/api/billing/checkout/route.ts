@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { atLeast, PASS_VALID_UNTIL, PLANS } from "@/lib/plans";
-import { currentUser } from "@/lib/server/supabase";
+import { currentUser, isAdmin } from "@/lib/server/supabase";
 import { getEntitlement } from "@/lib/server/entitlements";
 import { effectiveTier } from "@/lib/tier";
 import { MONTHLY_PLAN, razorpay } from "@/lib/server/razorpay";
@@ -34,8 +34,13 @@ export async function POST(req: Request) {
   try {
     if (body.billing === "pass") {
       if (Date.now() > new Date(PASS_VALID_UNTIL).getTime()) return Response.json({ error: "expired", message: "The Stage 1 Pass is no longer on sale." }, { status: 410 });
-      const order = await rzp.orders.create({ amount: plan.pass! * 100, currency: "INR", receipt: `pass_${body.tier}_${Date.now().toString(36)}`, notes });
-      return Response.json({ ...common, kind: "order", orderId: order.id, amount: order.amount, description: `${plan.name} · Stage 1 Pass` });
+      // Go-live check: while ADMIN_TEST_PRICE_INR is set, the admin account (ADMIN_EMAIL) pays that
+      // amount instead, so the full live flow can be verified with a tiny real payment. Unset it after.
+      const testPrice = Number(process.env.ADMIN_TEST_PRICE_INR);
+      const isTest = isAdmin(user) && Number.isFinite(testPrice) && testPrice >= 1;
+      const amount = (isTest ? testPrice : plan.pass!) * 100;
+      const order = await rzp.orders.create({ amount, currency: "INR", receipt: `pass_${body.tier}_${Date.now().toString(36)}`, notes: isTest ? { ...notes, admin_test: "1" } : notes });
+      return Response.json({ ...common, notes: order.notes ?? notes, kind: "order", orderId: order.id, amount: order.amount, description: `${plan.name} · Stage 1 Pass${isTest ? " (admin ₹" + testPrice + " test)" : ""}` });
     }
     const planId = MONTHLY_PLAN[body.tier];
     if (!planId) return Response.json({ error: "unavailable", message: "Monthly plans are not configured yet." }, { status: 503 });
