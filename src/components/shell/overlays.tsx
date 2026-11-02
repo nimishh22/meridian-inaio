@@ -125,7 +125,7 @@ export function CommandIndex({ open, onClose }: { open: boolean; onClose: () => 
 
 /* ------------------------------------------- companion drawer ------------------------------------------- */
 
-type Msg = { role: "user" | "assistant"; content: string; source?: "ai" | "local"; refs?: CompanionReply["refs"] };
+type Msg = { role: "user" | "assistant"; content: string; source?: "ai" | "local"; refs?: CompanionReply["refs"]; note?: { kind: "upgrade" | "info"; text: string } };
 
 export function CompanionDrawer() {
   const { open, ctx, seed, hide } = useCompanion();
@@ -138,7 +138,10 @@ export function CompanionDrawer() {
     if (open && seed) void send(seed);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, seed]);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [msgs, busy]);
+  useEffect(() => {
+    // scrollIntoView returns a Promise in newer browsers; never return it from an effect.
+    end.current?.scrollIntoView({ block: "end" });
+  }, [msgs, busy]);
 
   async function send(message: string) {
     if (!message.trim() || busy) return;
@@ -147,14 +150,20 @@ export function CompanionDrawer() {
     setText("");
     setBusy(true);
     let reply: CompanionReply;
+    let note: Msg["note"];
     try {
       const r = await fetch("/api/companion", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message, ...ctx, history }) });
-      if (!r.ok) throw new Error(String(r.status));
-      reply = await r.json();
+      if (r.ok) reply = await r.json();
+      else {
+        // Guests, free tier, exhausted quota or outages: answer from the bundled library and say why.
+        const err = (await r.json().catch(() => ({}))) as { error?: string; message?: string };
+        reply = localAnswer(ctx, message);
+        note = { kind: err.error === "signin" || err.error === "upgrade" ? "upgrade" : "info", text: err.message ?? "The AI companion is unavailable. Answering from the lesson library." };
+      }
     } catch {
       reply = localAnswer(ctx, message); // offline: answer from the bundled lesson library
     }
-    setMsgs((m) => [...m, { role: "assistant", content: reply.text, source: reply.source, refs: reply.refs }]);
+    setMsgs((m) => [...m, { role: "assistant", content: reply.text, source: reply.source, refs: reply.refs, note }]);
     setBusy(false);
   }
 
@@ -185,11 +194,21 @@ export function CompanionDrawer() {
             {!msgs.length && (
               <div className="space-y-3 text-[14.5px] text-ink-3">
                 <p>Ask about any Stage 1 concept, or open me from a question for hints and mistake analysis.</p>
-                <p className="t-label">Answers are grounded in the lesson library. Without an AI key configured, I answer offline from the library directly.</p>
+                <p className="t-label">AI answers are part of Pro and Elite. Everyone gets instant answers from the lesson library.</p>
               </div>
             )}
             {msgs.map((m, k) => (
               <div key={k} className={cx(m.role === "user" ? "ml-10 border-l-2 border-amber pl-3" : "")}>
+                {m.note && (
+                  <p className="mb-2 border-l-2 border-amber pl-3 text-[13px] text-ink-2">
+                    {m.note.text}{" "}
+                    {m.note.kind === "upgrade" && (
+                      <Link href="/pricing" onClick={hide} className="underline">
+                        See plans
+                      </Link>
+                    )}
+                  </p>
+                )}
                 {m.role === "assistant" && <p className="t-label mb-1.5">{m.source === "ai" ? "Companion" : "Library (offline)"}</p>}
                 <div className="text-[14.5px] leading-relaxed text-ink-2">
                   <Tex>{m.content}</Tex>

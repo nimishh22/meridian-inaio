@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { useStore } from "@/lib/store";
+import { SITE } from "@/lib/site";
 import { BottomBar, TopRail } from "./nav";
 import { Cursor, SmoothScroll, ThemeSync, useReducedMotion } from "./effects";
 import { Celebrations } from "./celebrations";
@@ -57,23 +58,29 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
+const LEGAL = [
+  ["/pricing", "Pricing"],
+  ["/terms", "Terms"],
+  ["/privacy", "Privacy"],
+  ["/refund", "Refunds"],
+  ["/contact", "Contact"],
+] as const;
+
 export function Footer() {
   return (
     <footer className="relative z-[1] mx-auto mb-16 max-w-[1400px] px-4 pt-10 md:px-8 lg:mb-0">
       <div className="rule" />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 py-6">
-        <p className="t-label">Meridian. An independent INAIO Stage 1 preparation tool. Not affiliated with INAIO or ACM India.</p>
-        <nav className="ml-auto flex gap-5" aria-label="Legal">
-          <Link className="t-label hover:text-ink" href="/terms">
-            Terms
-          </Link>
-          <Link className="t-label hover:text-ink" href="/privacy">
-            Privacy
-          </Link>
-          <Link className="t-label hover:text-ink" href="/audit">
-            Content audit
-          </Link>
-          <a className="t-label hover:text-ink" href="https://inaio.in" target="_blank" rel="noreferrer">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-6">
+        <p className="t-label">
+          Meridian · INAIO Stage 1 preparation · {SITE.location}. {SITE.disclaimer}
+        </p>
+        <nav className="flex flex-wrap gap-x-5 gap-y-1 md:ml-auto" aria-label="Legal and policies">
+          {LEGAL.map(([href, label]) => (
+            <Link key={href} className="t-label inline-flex min-h-[32px] items-center hover:text-ink" href={href}>
+              {label}
+            </Link>
+          ))}
+          <a className="t-label inline-flex min-h-[32px] items-center hover:text-ink" href="https://inaio.in" target="_blank" rel="noreferrer">
             inaio.in
           </a>
         </nav>

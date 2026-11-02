@@ -142,18 +142,29 @@ test.describe("motion and accessibility", () => {
     await expect(page).toHaveURL(/\/field\/naive-bayes/);
   });
 
-  test("legal pages and audit are reachable", async ({ page }) => {
-    for (const [path, h] of [["/terms", "Terms of Service"], ["/privacy", "Privacy Policy"], ["/audit", "Content audit."]]) {
+  test("legal and policy pages are reachable and linked in the footer", async ({ page }) => {
+    for (const [path, h] of [["/terms", "Terms of Service"], ["/privacy", "Privacy Policy"], ["/refund", "Cancellation and Refunds"], ["/contact", "Contact."]]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(h);
     }
+    const footer = page.getByRole("navigation", { name: "Legal and policies" });
+    for (const l of ["Pricing", "Terms", "Privacy", "Refunds", "Contact"]) await expect(footer.getByRole("link", { name: l })).toBeVisible();
+    await expect(page.getByText(/Not affiliated with INAIO, ACM India or ACM IKDD/).first()).toBeVisible();
   });
 
-  test("companion answers offline from the lesson library", async ({ request }) => {
+  test("audit is hidden in production for non-admins", async ({ page }) => {
+    const r = await page.goto("/audit");
+    expect(r?.status()).toBe(404);
+  });
+
+  test("AI companion requires sign-in; guests get the offline library", async ({ page, request }) => {
     const r = await request.post("/api/companion", { data: { message: "explain precision and recall" } });
-    expect(r.ok()).toBeTruthy();
-    const j = await r.json();
-    expect(["local", "ai"]).toContain(j.source);
-    expect(j.text.length).toBeGreaterThan(20);
+    expect(r.status()).toBe(401);
+    await onboard(page);
+    await page.getByRole("button", { name: "Open learning companion" }).click();
+    await page.getByLabel("Message the companion").fill("explain precision and recall");
+    await page.getByRole("button", { name: "Send" }).click();
+    await expect(page.getByText("Library (offline)").first()).toBeVisible();
+    await expect(page.getByText(/Sign in to use the AI companion/)).toBeVisible();
   });
 });
