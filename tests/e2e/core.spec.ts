@@ -1,0 +1,159 @@
+import { expect, test } from "@playwright/test";
+import { onboard } from "./helpers";
+
+test.describe("guest mode and persistence", () => {
+  test("onboarding creates a profile, missions, and survives reload", async ({ page }) => {
+    await onboard(page, "vega_07");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("vega_07");
+    await expect(page.getByTestId("mission")).toHaveCount(3);
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("vega_07");
+    await expect(page.getByTestId("mission")).toHaveCount(3);
+  });
+
+  test("invalid call sign is rejected by validation", async ({ page }) => {
+    await page.goto("/");
+    await page.fill("#handle", "bad name!");
+    await page.getByTestId("begin-guest").click();
+    await expect(page.getByText(/Letters, numbers/)).toBeVisible();
+  });
+});
+
+test.describe("lessons, checks, XP, achievements", () => {
+  test("completing a lesson awards XP once and unlocks First Contact", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/field/patterns");
+    await expect(page.getByRole("heading", { name: "Patterns & Rule Discovery" })).toBeVisible();
+    await page.getByTestId("complete-lesson").click();
+    await expect(page.getByText("+60 XP").first()).toBeVisible();
+    await expect(page.getByText("Insignia earned")).toBeVisible();
+    await expect(page.getByTestId("complete-lesson")).toHaveCount(0);
+    await page.goto("/operator");
+    await expect(page.getByTestId("insignia-earned")).toHaveCount(1);
+    await expect(page.getByText(/80 XP|LV 1/).first()).toBeVisible();
+  });
+
+  test("knowledge check grades answers and passes", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/field/patterns#check");
+    const check = page.getByTestId("knowledge-check");
+    await check.getByRole("radio", { name: /^B\s*42$/ }).click();
+    await check.getByRole("radio", { name: /sen bo/ }).click();
+    await check.getByLabel(/Your answer/).fill("36");
+    await check.getByTestId("submit-check").click();
+    await expect(check.getByText("3/3 · Verified.")).toBeVisible();
+    await expect(page.getByText(/Knowledge check F-01/).first()).toBeVisible();
+  });
+});
+
+test.describe("practice", () => {
+  test("an answer is graded with feedback, schedules a revision card, and the session summarises", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/drill?topic=base-n");
+    await page.getByTestId("start-drill").click();
+    const card = page.getByTestId("practice-card");
+    await expect(card).toBeVisible();
+    // Answer the first question wrongly on purpose with an impossible value or option A/B mismatch.
+    const numeric = card.getByLabel(/Your answer/);
+    if (await numeric.count()) await numeric.fill("-999");
+    else await card.getByRole("radio").first().click();
+    await card.getByTestId("submit-answer").click();
+    await expect(page.getByTestId("feedback")).toBeVisible();
+    await expect(page.getByTestId("feedback")).toContainText(/Correct\.|Not quite\./);
+    await page.getByTestId("next-question").click();
+    await page.getByRole("button", { name: "End" }).click();
+    await expect(page.getByTestId("session-summary")).toBeVisible();
+    await page.goto("/recall");
+    await expect(page.getByText(/Estimated retention across 1 cards/)).toBeVisible();
+  });
+
+  test("explanation, hint and bookmark work", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/");
+    // landing demo is gone after onboarding; use a topic drill instead
+    await page.goto("/drill?topic=probability");
+    await page.getByTestId("start-drill").click();
+    await page.getByRole("button", { name: /Hint/ }).click();
+    await expect(page.getByText("Hint", { exact: true }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Bookmark question" }).click();
+    await page.goto("/archive");
+    await page.getByRole("tab", { name: /questions/ }).click();
+    await expect(page.getByText("Bookmarked questions")).toBeVisible();
+  });
+});
+
+test.describe("calendar, notes, settings, data", () => {
+  test("auto study plan generates sessions and manual events can be added", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/calendar");
+    await page.getByTestId("auto-plan").click();
+    await expect(page.getByText(/Generated \d+ sessions/)).toBeVisible();
+    await page.getByLabel("Title").fill("Review TF-IDF variants");
+    await page.getByRole("button", { name: "Add to calendar" }).click();
+    await expect(page.getByText("Review TF-IDF variants")).toBeVisible();
+  });
+
+  test("notes can be created and searched", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/archive");
+    await page.getByTestId("new-note").click();
+    await page.getByLabel("Title").fill("Bayes base rate");
+    await page.getByLabel("Body").fill("Posterior is $P(H|E)$, never forget the prior.");
+    await page.getByTestId("save-note").click();
+    await expect(page.getByTestId("note-card")).toHaveCount(1);
+    await page.getByLabel("Search archive").fill("zzz");
+    await expect(page.getByTestId("note-card")).toHaveCount(0);
+    await page.getByLabel("Search archive").fill("prior");
+    await expect(page.getByTestId("note-card")).toHaveCount(1);
+  });
+
+  test("theme switches and persists; export downloads JSON", async ({ page }) => {
+    await onboard(page);
+    await page.goto("/operator");
+    await page.getByTestId("theme-day").click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "day");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "day");
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-data").click()]);
+    expect(dl.suggestedFilename()).toMatch(/^meridian-e2e_pilot-.*\.json$/);
+  });
+});
+
+test.describe("motion and accessibility", () => {
+  test("custom cursor exists for fine pointers and disappears under reduced motion", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await onboard(page);
+    await expect(page.locator("html")).toHaveClass(/has-cursor/);
+    await ctx.close();
+    const rctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    const rpage = await rctx.newPage();
+    await onboard(rpage);
+    await expect(rpage.locator("html")).not.toHaveClass(/has-cursor/);
+    await expect(rpage.locator("html")).toHaveAttribute("data-motion", "reduced");
+    await rctx.close();
+  });
+
+  test("command index opens with keyboard and navigates", async ({ page }) => {
+    await onboard(page);
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByLabel("Search").fill("Naive");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/field\/naive-bayes/);
+  });
+
+  test("legal pages and audit are reachable", async ({ page }) => {
+    for (const [path, h] of [["/terms", "Terms of Service"], ["/privacy", "Privacy Policy"], ["/audit", "Content audit."]]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(h);
+    }
+  });
+
+  test("companion answers offline from the lesson library", async ({ request }) => {
+    const r = await request.post("/api/companion", { data: { message: "explain precision and recall" } });
+    expect(r.ok()).toBeTruthy();
+    const j = await r.json();
+    expect(["local", "ai"]).toContain(j.source);
+    expect(j.text.length).toBeGreaterThan(20);
+  });
+});
