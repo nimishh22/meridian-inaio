@@ -16,6 +16,7 @@ if (!key_id || !key_secret) {
 const rzp = new Razorpay({ key_id, key_secret });
 const mode = key_id.startsWith("rzp_live_") ? "LIVE" : "TEST";
 
+async function main() {
 for (const tier of ["pro", "elite"] as const) {
   const p = PLANS[tier];
   const plan = await rzp.plans.create({
@@ -26,3 +27,9 @@ for (const tier of ["pro", "elite"] as const) {
   });
   console.log(`${mode} RAZORPAY_PLAN_${tier.toUpperCase()}_MONTHLY=${plan.id}`);
 }
+}
+
+main().catch((e) => {
+  console.error("Failed:", e?.error?.description ?? e?.message ?? e);
+  process.exit(1);
+});
