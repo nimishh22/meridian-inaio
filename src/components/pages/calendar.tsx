@@ -1,5 +1,6 @@
 "use client";
 
+import { useCan } from "@/lib/entitlements";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -36,6 +37,7 @@ function Inner() {
   const autoPlan = useStore((x) => x.autoPlan);
   const toggle = useStore((x) => x.toggleEvent);
   const del = useStore((x) => x.deleteEvent);
+  const canPlan = useCan("autoplan");
   const today = dayKey();
   const [cursor, setCursor] = useState(() => today.slice(0, 7));
   const [sel, setSel] = useState(today);
@@ -68,16 +70,22 @@ function Inner() {
         kicker="Calendar · Study plan"
         title={<>Calendar.</>}
         aside={
-          <button
-            className="btn btn-primary"
-            onClick={() => {
-              const n = autoPlan();
-              setMsg(`Generated ${n} sessions from today to ${s.profile.examDate}. Manual and completed entries were kept.`);
-            }}
-            data-testid="auto-plan"
-          >
-            Generate study plan
-          </button>
+          canPlan ? (
+            <button
+              className="btn btn-primary min-h-[44px]"
+              onClick={() => {
+                const n = autoPlan();
+                setMsg(`Generated ${n} sessions from today to ${s.profile.examDate}. Manual and completed entries were kept.`);
+              }}
+              data-testid="auto-plan"
+            >
+              Generate study plan
+            </button>
+          ) : (
+            <Link href="/pricing?plan=pro" className="btn min-h-[44px]" data-testid="auto-plan-locked">
+              Auto plan <span className="!text-amber">Pro</span>
+            </Link>
+          )
         }
       >
         The planner paces remaining lessons in prerequisite order within your {s.profile.dailyMinutes}-minute daily budget, adds revision every third day and weekly mocks in the final month.

@@ -1,10 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { onboard } from "./helpers";
 
-test("mock exam: navigate, answer, flag, autosave, submit, report, targeted unlock", async ({ page }) => {
+test("free short mock: navigate, answer, flag, autosave, submit, report", async ({ page }) => {
   await onboard(page);
-  await page.goto("/drill");
-  await expect(page.getByTestId("mode-targeted")).toBeDisabled();
   await page.goto("/chamber");
   await page.getByTestId("start-short").click();
   await expect(page.getByTestId("exam-room")).toBeVisible();
@@ -21,12 +19,7 @@ test("mock exam: navigate, answer, flag, autosave, submit, report, targeted unlo
   await page.getByTestId("open-submit").click();
   await page.getByTestId("confirm-submit").click();
   await expect(page.getByTestId("mock-report")).toBeVisible();
-  await expect(page.getByText("Targeted Practice is now online.")).toBeVisible();
-  await page.goto("/drill?mode=targeted");
-  await expect(page.getByTestId("mode-targeted")).toBeEnabled();
-  await expect(page.getByText("How your set is chosen")).toBeVisible();
-  await page.getByTestId("start-drill").click();
-  await expect(page.getByTestId("practice-card")).toBeVisible();
+  await expect(page.getByText("Turn this paper into a repair plan")).toBeVisible();
 });
 
 test("mock exam auto-submits when the clock runs out", async ({ page }) => {

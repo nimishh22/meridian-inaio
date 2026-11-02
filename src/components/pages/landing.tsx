@@ -1,11 +1,10 @@
 "use client";
 
+import { getQuestion } from "@/lib/bank";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { EXAM_FACTS, SECTORS, topicsIn } from "@/content/syllabus";
-import { QUESTION_BY_ID } from "@/content/questions";
-import { QUESTIONS } from "@/content/questions";
 import { useStore } from "@/lib/store";
 import { topicSnapshot } from "@/lib/engine/analysis";
 import { daysBetween, dayKey } from "@/lib/engine/util";
@@ -156,13 +155,13 @@ function TryOne() {
         <div className="mt-6 flex gap-2">
           {ids.map((id, k) => (
             <button key={id} className="chip" data-active={k === i} onClick={() => setI(k)}>
-              {QUESTION_BY_ID[id].topic.replace("-", " ")}
+              {getQuestion(id)!.topic.replace("-", " ")}
             </button>
           ))}
         </div>
-        <p className="t-label mt-8">{QUESTIONS.length} original practice items · 32 stations</p>
+        <p className="t-label mt-8">190+ original practice items · 32 stations · lessons free forever</p>
       </div>
-      <PracticeCard key={ids[i]} q={QUESTION_BY_ID[ids[i]]} mode="topic" onNext={() => setI((i + 1) % ids.length)} nextLabel="Another" />
+      <PracticeCard key={ids[i]} q={getQuestion(ids[i])!} mode="topic" onNext={() => setI((i + 1) % ids.length)} nextLabel="Another" />
     </section>
   );
 }

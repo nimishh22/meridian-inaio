@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { QUESTION_BY_ID, questionsFor } from "@/content/questions";
-import { TOPIC_BY_ID } from "@/content/syllabus";
+import { getQuestion, standaloneFor, useBankVersion } from "@/lib/bank";
+import { useTier } from "@/lib/entitlements";
 import type { Question } from "@/content/types";
+import { useMemo, useState } from "react";
+import { TOPIC_BY_ID } from "@/content/syllabus";
 import { useStore } from "@/lib/store";
 import { dueCards, retention } from "@/lib/engine/core";
 import { topicSnapshot } from "@/lib/engine/analysis";
@@ -23,6 +24,8 @@ export function RecallView() {
 function Inner() {
   const s = useStore();
   const [session, setSession] = useState<{ list: Question[]; title: string } | null>(null);
+  const tier = useTier();
+  useBankVersion();
   const [now] = useState(() => Date.now());
   const due = dueCards(s.srs);
   const cards = Object.entries(s.srs);
@@ -41,8 +44,9 @@ function Inner() {
 
   if (session) return <Session questions={session.list} mode="revision" title={session.title} onExit={() => setSession(null)} />;
 
-  const dueQs = due.map((d) => QUESTION_BY_ID[d.qid]).filter(Boolean);
-  const reinforceQs = reinforce.flatMap((x) => questionsFor(x.topic.id).slice(0, 2));
+  // Items whose content is not on this device (e.g. premium items after a downgrade) are skipped.
+  const dueQs = due.map((d) => getQuestion(d.qid)).filter((q): q is Question => !!q);
+  const reinforceQs = reinforce.flatMap((x) => standaloneFor(tier, x.topic.id).slice(0, 2));
   // Forecast: cards due per day for the next 7 days
   const forecast = Array.from({ length: 7 }, (_, d) => upcoming.filter(([, c]) => Math.floor((new Date(c.due).getTime() - now) / DAY) === d).length);
   const fmax = Math.max(1, ...forecast);
@@ -81,10 +85,10 @@ function Inner() {
             <Panel className="p-5">
               <Label>Queue</Label>
               <ul className="mt-3 divide-y divide-line">
-                {due.slice(0, 12).map(({ qid, card }) => (
+                {due.filter((d) => getQuestion(d.qid)).slice(0, 12).map(({ qid, card }) => (
                   <li key={qid} className="grid grid-cols-[56px_1fr_auto] items-center gap-3 py-2.5 text-[13.5px]">
-                    <span className="t-num text-[11px] text-ink-4">{TOPIC_BY_ID[QUESTION_BY_ID[qid].topic].code}</span>
-                    <span className="truncate text-ink-2">{QUESTION_BY_ID[qid].prompt.replace(/\$/g, "").slice(0, 80)}</span>
+                    <span className="t-num text-[11px] text-ink-4">{TOPIC_BY_ID[getQuestion(qid)!.topic].code}</span>
+                    <span className="truncate text-ink-2">{getQuestion(qid)!.prompt.replace(/\$/g, "").slice(0, 80)}</span>
                     <span className={cx("t-label", card.lapses > 1 && "!text-rust")}>{card.lapses} lapses</span>
                   </li>
                 ))}

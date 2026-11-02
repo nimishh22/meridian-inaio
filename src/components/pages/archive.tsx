@@ -1,16 +1,19 @@
 "use client";
 
+import { useCan } from "@/lib/entitlements";
+import { UpgradeCard } from "../billing/upgrade";
+import { getQuestion } from "@/lib/bank";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
-import { QUESTION_BY_ID } from "@/content/questions";
 import { TOPICS, TOPIC_BY_ID } from "@/content/syllabus";
 import { useStore } from "@/lib/store";
 import { NoteFormSchema } from "@/lib/schema";
 import type { Note } from "@/lib/types";
+import type { Question } from "@/content/types";
 import { Hydrated } from "../gate";
 import { Glyph } from "../glyphs";
 import { cx, Empty, Label, PageHead, Panel, Tex } from "../ui";
@@ -28,6 +31,7 @@ type Tab = "notes" | "formulas" | "questions" | "lessons";
 function Inner() {
   const s = useStore();
   const params = useSearchParams();
+  const canArchive = useCan("archive");
   const [tab, setTab] = useState<Tab>("notes");
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState<Note | "new" | null>(null);
@@ -47,7 +51,7 @@ function Inner() {
   const needle = q.trim().toLowerCase();
   const match = (txt: string) => !needle || txt.toLowerCase().includes(needle);
   const notes = s.notes.filter((n) => n.kind === (tab === "formulas" ? "formula" : "note") && match(n.title + " " + n.body + " " + (n.topicId ? TOPIC_BY_ID[n.topicId]?.title : "")));
-  const qs = s.bookmarks.questions.map((id) => QUESTION_BY_ID[id]).filter((x) => x && match(x.prompt + TOPIC_BY_ID[x.topic].title));
+  const qs = s.bookmarks.questions.map((id) => getQuestion(id)).filter((x): x is Question => !!x && match(x.prompt + TOPIC_BY_ID[x.topic].title));
   const ls = s.bookmarks.lessons.map((id) => TOPIC_BY_ID[id]).filter((x) => x && match(x.title));
   const counts = { notes: s.notes.filter((n) => n.kind === "note").length, formulas: s.notes.filter((n) => n.kind === "formula").length, questions: s.bookmarks.questions.length, lessons: s.bookmarks.lessons.length };
 
@@ -69,14 +73,19 @@ function Inner() {
           <Glyph name="search" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
           <input className="field-input !pl-9" placeholder="Search the archive" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search archive" />
         </div>
-        {(tab === "notes" || tab === "formulas") && (
-          <button className="btn btn-primary btn-sm" onClick={() => setEditing("new")} data-testid="new-note">
+        {(tab === "notes" || tab === "formulas") && canArchive && (
+          <button className="btn btn-primary btn-sm min-h-[44px]" onClick={() => setEditing("new")} data-testid="new-note">
             <Glyph name="plus" size={13} /> New {tab === "formulas" ? "formula" : "note"}
           </button>
         )}
       </div>
 
-      {editing && <Editor note={editing === "new" ? null : editing} kind={tab === "formulas" ? "formula" : "note"} onClose={() => setEditing(null)} />}
+      {(tab === "notes" || tab === "formulas") && !canArchive && (
+        <UpgradeCard feature="archive" title="Notes and formula cards are part of Navigator" className="mb-8">
+          Write notes linked to stations, save formulas from lessons and insights from explanations, and search them all. Bookmarks stay free.
+        </UpgradeCard>
+      )}
+      {editing && canArchive && <Editor note={editing === "new" ? null : editing} kind={tab === "formulas" ? "formula" : "note"} onClose={() => setEditing(null)} />}
 
       {(tab === "notes" || tab === "formulas") &&
         (notes.length ? (

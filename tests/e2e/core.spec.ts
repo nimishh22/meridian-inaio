@@ -83,28 +83,25 @@ test.describe("practice", () => {
 });
 
 test.describe("calendar, notes, settings, data", () => {
-  test("auto study plan generates sessions and manual events can be added", async ({ page }) => {
+  test("manual events can be added; auto plan is a Pro feature", async ({ page }) => {
     await onboard(page);
     await page.goto("/calendar");
-    await page.getByTestId("auto-plan").click();
-    await expect(page.getByText(/Generated \d+ sessions/)).toBeVisible();
+    await expect(page.getByTestId("auto-plan-locked")).toBeVisible();
     await page.getByLabel("Title").fill("Review TF-IDF variants");
     await page.getByRole("button", { name: "Add to calendar" }).click();
     await expect(page.getByText("Review TF-IDF variants")).toBeVisible();
   });
 
-  test("notes can be created and searched", async ({ page }) => {
+  test("bookmarks are searchable in the archive on the free plan", async ({ page }) => {
     await onboard(page);
+    await page.goto("/drill?topic=bayes");
+    await page.getByTestId("start-drill").click();
+    await page.getByRole("button", { name: "Bookmark question" }).click();
     await page.goto("/archive");
-    await page.getByTestId("new-note").click();
-    await page.getByLabel("Title").fill("Bayes base rate");
-    await page.getByLabel("Body").fill("Posterior is $P(H|E)$, never forget the prior.");
-    await page.getByTestId("save-note").click();
-    await expect(page.getByTestId("note-card")).toHaveCount(1);
-    await page.getByLabel("Search archive").fill("zzz");
-    await expect(page.getByTestId("note-card")).toHaveCount(0);
-    await page.getByLabel("Search archive").fill("prior");
-    await expect(page.getByTestId("note-card")).toHaveCount(1);
+    await page.getByRole("tab", { name: /questions/ }).click();
+    await expect(page.getByText("Bookmarked questions")).toBeVisible();
+    await page.getByLabel("Search archive").fill("zzzz-no-match");
+    await expect(page.getByText("No bookmarked questions.")).toBeVisible();
   });
 
   test("theme switches and persists; export downloads JSON", async ({ page }) => {

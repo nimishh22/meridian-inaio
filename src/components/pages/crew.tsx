@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
-import { supabase, cloudEnabled } from "@/lib/supabase";
+import { freeQuestions } from "@/lib/bank";
+import { cloudEnabled } from "@/lib/supabase";
+import { useTier } from "@/lib/entitlements";
+import { UpgradeCard } from "../billing/upgrade";
 import { hash } from "@/lib/engine/util";
 import { useSync } from "../shell/sync";
 import { Hydrated } from "../gate";
@@ -38,18 +41,21 @@ function Inner() {
   const [mine] = useState(() => Math.random().toString(36).slice(2, 8).toUpperCase());
   const [run, setRun] = useState<{ qs: Question[]; code: string } | null>(null);
 
+  const elite = useTier() === "elite";
   useEffect(() => {
-    const sb = supabase();
-    if (!sb) return;
-    sb.from("leaderboard")
-      .select("handle, level, xp, weekly_xp")
-      .order("weekly_xp", { ascending: false })
-      .limit(25)
-      .then(({ data, error }) => {
-        if (error) setErr("Leaderboard is unavailable right now.");
-        else setRows((data as Row[]) ?? []);
-      });
-  }, [s.profile.leaderboardOptIn]);
+    if (!elite) return;
+    let live = true;
+    fetch("/api/leaderboard", { cache: "no-store" })
+      .then(async (r) => {
+        if (!live) return;
+        if (!r.ok) return setErr("Leaderboard is unavailable right now.");
+        setRows(((await r.json()).rows as Row[]) ?? []);
+      })
+      .catch(() => live && setErr("Leaderboard is unavailable offline."));
+    return () => {
+      live = false;
+    };
+  }, [elite, s.profile.leaderboardOptIn]);
 
   if (run)
     return (
@@ -66,7 +72,7 @@ function Inner() {
   const startCode = (c: string) => {
     const clean = c.trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
     if (clean.length < 4) return;
-    setRun({ code: clean, qs: challengeSet("mixed", hash("crew:" + clean)) });
+    setRun({ code: clean, qs: challengeSet("mixed", hash("crew:" + clean), freeQuestions()) });
   };
 
   return (
@@ -78,7 +84,7 @@ function Inner() {
         <Panel className="p-5 md:p-6">
           <div className="flex items-center justify-between">
             <Label>Weekly leaderboard</Label>
-            {cloudEnabled() && email && (
+            {cloudEnabled() && email && elite && (
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={s.profile.leaderboardOptIn} onChange={(e) => update({ leaderboardOptIn: e.target.checked })} />
                 <span className="t-label">Show my call sign</span>
@@ -88,6 +94,12 @@ function Inner() {
           {!cloudEnabled() ? (
             <div className="mt-4">
               <Empty title="Cloud features are off.">This deployment has no account backend configured, so there is no shared leaderboard. Shared challenge codes still work.</Empty>
+            </div>
+          ) : !elite ? (
+            <div className="mt-4">
+              <UpgradeCard feature="leaderboard" compact title="The leaderboard is an Architect feature">
+                Elite members can publish their call sign and see the weekly board, marked with the Architect badge.
+              </UpgradeCard>
             </div>
           ) : !email ? (
             <div className="mt-4">
@@ -104,7 +116,10 @@ function Inner() {
               {rows.map((r, i) => (
                 <li key={r.handle + i} className="grid grid-cols-[32px_1fr_60px_80px] items-center gap-3 py-2.5">
                   <span className="t-num text-[12px] text-ink-4">{i + 1}</span>
-                  <span className="text-[15px]">{r.handle}</span>
+                  <span className="flex items-center gap-2 text-[15px]">
+                    {r.handle}
+                    <span className="t-label border border-amber px-1 !text-[9px] !text-amber">Architect</span>
+                  </span>
                   <span className="t-label">LV {r.level}</span>
                   <span className="t-num text-right text-[13px] text-amber">{r.weekly_xp} XP</span>
                 </li>

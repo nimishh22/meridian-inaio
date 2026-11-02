@@ -1,10 +1,12 @@
 "use client";
 
+import { can } from "@/lib/plans";
+import { getQuestion, standaloneFor, useBankVersion } from "@/lib/bank";
+import { useTier } from "@/lib/entitlements";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll } from "motion/react";
 import { LESSON_BY_TOPIC } from "@/content/lessons";
-import { QUESTION_BY_ID, questionsFor } from "@/content/questions";
 import { SECTORS, TOPICS, TOPIC_BY_ID } from "@/content/syllabus";
 import type { Block, WorkedExample } from "@/content/types";
 import { useStore } from "@/lib/store";
@@ -33,6 +35,9 @@ function Inner({ id }: { id: string }) {
   const toggleBookmark = useStore((x) => x.toggleBookmark);
   const saveNote = useStore((x) => x.saveNote);
   const showCompanion = useCompanion((x) => x.show);
+  const tier = useTier();
+  const canArchive = can(tier, "archive");
+  useBankVersion();
   const done = !!s.lessons[id];
   const bookmarked = s.bookmarks.lessons.includes(id);
   const snap = topicSnapshot(s).find((x) => x.topic.id === id)!;
@@ -165,16 +170,22 @@ function Inner({ id }: { id: string }) {
                 <div key={f.name} className="grid items-center gap-3 border border-line p-4 sm:grid-cols-[180px_1fr_auto]">
                   <span className="t-label">{f.name}</span>
                   <Tex block>{f.tex}</Tex>
-                  <button
-                    className="chip"
-                    disabled={savedF.includes(f.name)}
-                    onClick={() => {
-                      saveNote({ kind: "formula", title: f.name, body: `$${f.tex}$`, topicId: id });
-                      setSavedF((x) => [...x, f.name]);
-                    }}
-                  >
-                    {savedF.includes(f.name) ? "Saved" : "Save"}
-                  </button>
+                  {canArchive ? (
+                    <button
+                      className="chip min-h-[36px]"
+                      disabled={savedF.includes(f.name)}
+                      onClick={() => {
+                        saveNote({ kind: "formula", title: f.name, body: `$${f.tex}$`, topicId: id });
+                        setSavedF((x) => [...x, f.name]);
+                      }}
+                    >
+                      {savedF.includes(f.name) ? "Saved" : "Save"}
+                    </button>
+                  ) : (
+                    <Link href="/pricing?plan=pro" className="chip min-h-[36px]" title="Formula cards are part of Navigator">
+                      Save <span className="!text-amber">Pro</span>
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -228,7 +239,7 @@ function Inner({ id }: { id: string }) {
             </div>
             <div>
               <Label>Practice bank</Label>
-              <p className="mt-1 text-[14px] text-ink-2">{questionsFor(id).length} questions for this station.</p>
+              <p className="mt-1 text-[14px] text-ink-2">{standaloneFor(tier, id).length} questions on your plan for this station.</p>
               <Link href={`/drill?topic=${id}`} className="btn btn-sm mt-3">
                 Start drill
               </Link>
@@ -382,7 +393,7 @@ function KnowledgeCheck({ topicId }: { topicId: string }) {
   useEffect(() => {
     t0.current = Date.now();
   }, []);
-  const qs = L.check.map((q) => QUESTION_BY_ID[q]);
+  const qs = L.check.map((q) => getQuestion(q)!);
   const ready = qs.every((q) => vals[q.id] !== undefined && vals[q.id] !== null);
   const passedBefore = history.some((h) => h.passed);
 

@@ -34,7 +34,10 @@ Copy `.env.example` to `.env.local`. All variables are optional.
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL. Enables accounts, cloud sync and the opt-in leaderboard. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key. Safe in the browser; Row Level Security protects data. |
 | `ANTHROPIC_API_KEY` | Enables the AI companion (server-side route `/api/companion`). |
-| `ANTHROPIC_MODEL` | Optional override. Default `claude-opus-5-5`, with server-side refusal fallbacks enabled. |
+| `ANTHROPIC_MODEL` | Optional override. Default `claude-haiku-5-5`. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only. Used for quotas, entitlements and webhooks. |
+| `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_PRO_MONTHLY`, `RAZORPAY_PLAN_ELITE_MONTHLY` | Payments. See `.env.example`. |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_OPERATOR_NAME`, `ADMIN_EMAIL` | Site, legal pages and admin access to `/audit`. |
 
 ### Supabase setup
 
@@ -47,6 +50,52 @@ Copy `.env.example` to `.env.local`. All variables are optional.
 4. Set the two `NEXT_PUBLIC_SUPABASE_*` variables.
 
 When a guest signs in, local progress is **merged** into the account (`src/lib/merge.ts`), not overwritten. Activity logs are unioned by id. Profile and singleton fields come from the side that was updated more recently.
+
+## Plans and billing
+
+Plans, prices and limits live in one file: `src/lib/plans.ts`.
+
+| | Cadet (Free) | Navigator (Pro) | Architect (Elite) |
+| --- | --- | --- | --- |
+| Monthly | ₹0 | ₹99 | ₹199 |
+| Stage 1 Pass (one-time, valid to 14 Dec 2026) | – | ₹149 | ₹249 |
+| AI companion messages per day | 0 (offline library) | 15 | 60 |
+
+**Enforcement.** Every paid capability is checked on the server; client gates only render upgrade cards.
+
+| Capability | Where it is enforced |
+| --- | --- |
+| AI companion, AI debrief | API routes check the session (`getUser()`), tier and the daily quota (`consume_ai_quota` SQL function) |
+| Premium questions, paid mocks | `/api/bank` and `/api/mock` serve only Pro and Elite |
+| Cloud sync | `learner_state` writes require `tier_of(auth.uid())` in Pro or Elite (RLS) |
+| Leaderboard | `/api/leaderboard` reads and `public_profiles` writes require Elite |
+
+The premium question text is not shipped to the browser. `npm run check:bundle` fails if any of it appears in `.next/static`. Only `src/content/free-bank.generated.json` (lesson checks plus one case study) ships; regenerate it with `npm run gen:bank`.
+
+**Razorpay.**
+
+| Product | Mechanism | Setup |
+| --- | --- | --- |
+| Monthly plans | Subscriptions | Create the plans once per mode with `npm run razorpay:plans` |
+| Stage 1 Pass | Orders, one-time | No setup |
+
+Routes:
+
+- `POST /api/billing/checkout`: login required; creates the subscription or order.
+- `POST /api/billing/confirm`: verifies the Checkout signature for instant activation.
+- `POST /api/billing/webhook`: the source of truth. Verifies `X-Razorpay-Signature`, de-duplicates by event id in `billing_events`, and never downgrades an active better plan.
+- `POST /api/billing/cancel`: cancels at the end of the current period.
+
+Webhook events to enable:
+
+- `subscription.activated`
+- `subscription.charged`
+- `subscription.cancelled`
+- `subscription.halted`
+- `subscription.pending`
+- `payment.captured`
+
+**Migrations.** Apply all files in `supabase/migrations` in filename order.
 
 ## Deploying to Vercel
 

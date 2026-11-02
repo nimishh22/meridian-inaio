@@ -1,0 +1,2235 @@
+{
+ "questions": [
+  {
+   "id": "pat-01",
+   "topic": "patterns",
+   "subtopic": "Pattern recognition and rule discovery",
+   "difficulty": 1,
+   "type": "mcq",
+   "prompt": "What comes next: 2, 6, 12, 20, 30, ?",
+   "options": [
+    "40",
+    "42",
+    "44",
+    "36"
+   ],
+   "answer": 1,
+   "hint": "Look at the differences between consecutive terms.",
+   "explanation": "The differences are 4, 6, 8, 10, so the next difference is 12 and the next term is 42. Equivalently the n-th term is $n(n+1)$: $6 \\times 7 = 42$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pat-04",
+   "topic": "patterns",
+   "subtopic": "Pattern recognition and rule discovery",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "In an invented language: \"kal bo\" means \"red ball\", \"kal tim\" means \"red hat\" and \"sen tim\" means \"blue hat\". How do you say \"blue ball\"?",
+   "options": [
+    "bo sen",
+    "sen bo",
+    "tim bo",
+    "sen kal"
+   ],
+   "answer": 1,
+   "hint": "Find which word is shared between phrases that share an English word.",
+   "explanation": "\"kal\" appears with both red phrases, so kal = red. Then bo = ball and tim = hat. \"sen tim\" is blue hat, so sen = blue. The colour comes first, giving \"sen bo\".",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pat-06",
+   "topic": "patterns",
+   "subtopic": "Pattern recognition and rule discovery",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Each row of a grid follows the same rule. Row 1: 3, 4, 9. Row 2: 5, 2, 5. Row 3: 6, 7, ?. What is the missing number?",
+   "answer": 36,
+   "tolerance": 0,
+   "hint": "Try combining the first two numbers by multiplication, then adjust.",
+   "explanation": "Third = first times second minus first: $3\\cdot4-3=9$, $5\\cdot2-5=5$, so $6\\cdot7-6=36$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "log-02",
+   "topic": "logic",
+   "subtopic": "Logical reasoning puzzles",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Knights always tell the truth and knaves always lie. A says \"B is a knave.\" B says \"A and I are the same type.\" What are they?",
+   "options": [
+    "Both knights",
+    "A is a knight, B is a knave",
+    "A is a knave, B is a knight",
+    "Both knaves"
+   ],
+   "answer": 1,
+   "hint": "Assume A is a knight and check for a contradiction. Then assume A is a knave.",
+   "explanation": "If A is a knight, B is a knave, and B's claim (same type) is false, which fits a knave. If A were a knave, B would be a knight, but then B's claim that they are the same type would be false, contradicting B being a knight. So A is a knight and B is a knave.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "log-05",
+   "topic": "logic",
+   "subtopic": "Logical reasoning puzzles",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "A drawer holds 10 black, 8 white and 6 grey socks. In the dark, what is the minimum number you must take to be certain of having two black socks?",
+   "answer": 16,
+   "tolerance": 0,
+   "hint": "Imagine the worst possible luck before the black socks appear.",
+   "explanation": "In the worst case you first draw all 8 white and 6 grey socks (14). The next 2 must be black, so 16 guarantees two black socks.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "log-06",
+   "topic": "logic",
+   "subtopic": "Logical reasoning puzzles",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "\"If it rains, the ground is wet.\" Which statement is logically equivalent?",
+   "options": [
+    "If the ground is wet, it rained.",
+    "If it does not rain, the ground is not wet.",
+    "If the ground is not wet, it did not rain.",
+    "It rains if and only if the ground is wet."
+   ],
+   "answer": 2,
+   "hint": "Equivalent forms swap and negate both parts.",
+   "explanation": "The contrapositive (not Q implies not P) always has the same truth value as P implies Q. The first option is the converse and the second is the inverse; neither is equivalent.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prog-01",
+   "topic": "programming",
+   "subtopic": "Basic programming constructs",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "x = 5\ny = 3\nx = x + y\ny = x - y\nx = x - y\nWhat is the value of 10*x + y after these lines run?",
+   "answer": 35,
+   "tolerance": 0,
+   "hint": "Track x and y in a two-column table after each line.",
+   "explanation": "After line 3, x = 8. Line 4: y = 8 - 3 = 5. Line 5: x = 8 - 5 = 3. The values have been swapped, so 10*3 + 5 = 35.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prog-03",
+   "topic": "programming",
+   "subtopic": "Basic programming constructs",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "c = 0\nfor i from 1 to 4:\n    for j from i to 4:\n        c = c + 1\nWhat is c at the end?",
+   "answer": 10,
+   "tolerance": 0,
+   "hint": "Count how many times the inner loop runs for each i.",
+   "explanation": "For i = 1, 2, 3, 4 the inner loop runs 4, 3, 2, 1 times. Total 10.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prog-05",
+   "topic": "programming",
+   "subtopic": "Basic programming constructs",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "a = 0\nb = 1\nfor k from 1 to 6:\n    t = a + b\n    a = b\n    b = t\nWhat is a at the end?",
+   "answer": 8,
+   "tolerance": 0,
+   "hint": "Write out (a, b) after each pass of the loop.",
+   "explanation": "(a, b) goes (1,1), (1,2), (2,3), (3,5), (5,8), (8,13). After 6 passes a = 8.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "fn-01",
+   "topic": "functions",
+   "subtopic": "Functions",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "Let $f(x) = 2x + 3$ and $g(x) = x^2$. What is $f(g(3))$?",
+   "answer": 21,
+   "tolerance": 0,
+   "hint": "Evaluate the inner function first.",
+   "explanation": "$g(3) = 9$, then $f(9) = 2 \\cdot 9 + 3 = 21$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "fn-03",
+   "topic": "functions",
+   "subtopic": "Functions",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "What is the largest real domain of $f(x) = \\dfrac{\\sqrt{x-2}}{x-5}$?",
+   "options": [
+    "$x \\ge 2$",
+    "$x > 2$, $x \\ne 5$",
+    "$x \\ge 2$, $x \\ne 5$",
+    "$x \\ne 5$"
+   ],
+   "answer": 2,
+   "hint": "Two restrictions: the square root and the denominator.",
+   "explanation": "The root needs $x - 2 \\ge 0$, so $x \\ge 2$ (x = 2 is allowed, giving 0). The denominator needs $x \\ne 5$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "fn-04",
+   "topic": "functions",
+   "subtopic": "Functions",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "How is the graph of $y = f(x - 3) + 2$ related to the graph of $y = f(x)$?",
+   "options": [
+    "Shifted 3 left and 2 up",
+    "Shifted 3 right and 2 up",
+    "Shifted 3 right and 2 down",
+    "Shifted 2 right and 3 up"
+   ],
+   "answer": 1,
+   "hint": "Where does the new graph take the value f(0)?",
+   "explanation": "Replacing x with x - 3 moves the graph 3 units right (the old point at x = 0 now sits at x = 3). Adding 2 outside moves it up by 2.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "poly-02",
+   "topic": "polynomials",
+   "subtopic": "Roots and properties of polynomials, quadratic equations",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "If $\\alpha$ and $\\beta$ are the roots of $x^2 - 5x + 3 = 0$, what is $\\alpha^2 + \\beta^2$?",
+   "answer": 19,
+   "tolerance": 0,
+   "hint": "Use $\\alpha^2 + \\beta^2 = (\\alpha+\\beta)^2 - 2\\alpha\\beta$.",
+   "explanation": "By Vieta, $\\alpha + \\beta = 5$ and $\\alpha\\beta = 3$. So $25 - 6 = 19$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "poly-03",
+   "topic": "polynomials",
+   "subtopic": "Roots and properties of polynomials, quadratic equations",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "For which values of k does $x^2 + kx + 9 = 0$ have two equal roots?",
+   "options": [
+    "k = 3 only",
+    "k = 6 only",
+    "k = 6 or k = -6",
+    "k = 9 or k = -9"
+   ],
+   "answer": 2,
+   "hint": "Equal roots mean the discriminant is zero.",
+   "explanation": "$k^2 - 4 \\cdot 9 = 0$ gives $k^2 = 36$, so $k = \\pm 6$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "poly-04",
+   "topic": "polynomials",
+   "subtopic": "Roots and properties of polynomials, quadratic equations",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the remainder when $x^3 - 2x^2 + 4x - 5$ is divided by $x - 2$?",
+   "answer": 3,
+   "tolerance": 0,
+   "hint": "Remainder theorem: evaluate at the root of the divisor.",
+   "explanation": "$p(2) = 8 - 8 + 8 - 5 = 3$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ser-03",
+   "topic": "series",
+   "subtopic": "Arithmetic and geometric series; summations",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the sum of the first 8 terms of $3, 6, 12, 24, \\dots$?",
+   "answer": 765,
+   "tolerance": 0,
+   "hint": "Geometric sum: $a\\frac{r^n - 1}{r - 1}$.",
+   "explanation": "$3 \\cdot \\frac{2^8 - 1}{2 - 1} = 3 \\cdot 255 = 765$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ser-04",
+   "topic": "series",
+   "subtopic": "Arithmetic and geometric series; summations",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "What is $1 + \\frac13 + \\frac19 + \\frac1{27} + \\dots$ (continuing forever)?",
+   "options": [
+    "$4/3$",
+    "$3/2$",
+    "$2$",
+    "It diverges"
+   ],
+   "answer": 1,
+   "hint": "Infinite geometric series with |r| < 1: $\\frac{a}{1-r}$.",
+   "explanation": "$a = 1$, $r = 1/3$, so the sum is $\\frac{1}{1 - 1/3} = \\frac32$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ser-05",
+   "topic": "series",
+   "subtopic": "Arithmetic and geometric series; summations",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Evaluate $\\displaystyle\\sum_{k=1}^{99} \\frac{1}{k(k+1)}$.",
+   "answer": 0.99,
+   "tolerance": 0.0001,
+   "hint": "Split $\\frac{1}{k(k+1)}$ into a difference of two fractions.",
+   "explanation": "$\\frac{1}{k(k+1)} = \\frac1k - \\frac1{k+1}$. The sum telescopes to $1 - \\frac1{100} = 0.99$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ineq-01",
+   "topic": "inequalities",
+   "subtopic": "Common inequalities (AM-GM, Jensen)",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "For $x > 0$, what is the minimum value of $x + \\dfrac{9}{x}$?",
+   "answer": 6,
+   "tolerance": 0,
+   "hint": "AM-GM on the two terms. Their product is constant.",
+   "explanation": "$\\frac{x + 9/x}{2} \\ge \\sqrt{9} = 3$, so the sum is at least 6, achieved at $x = 3$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ineq-04",
+   "topic": "inequalities",
+   "subtopic": "Common inequalities (AM-GM, Jensen)",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "f is a convex function (it curves upward, like $x^2$). Which inequality always holds for any a and b?",
+   "options": [
+    "$f\\left(\\frac{a+b}{2}\\right) \\ge \\frac{f(a)+f(b)}{2}$",
+    "$f\\left(\\frac{a+b}{2}\\right) \\le \\frac{f(a)+f(b)}{2}$",
+    "$f(a+b) = f(a) + f(b)$",
+    "$f(ab) \\le f(a)f(b)$"
+   ],
+   "answer": 1,
+   "hint": "Test with $f(x) = x^2$, a = 1, b = 3.",
+   "explanation": "Jensen's inequality: for convex f, f of the average is at most the average of f. With $x^2$: $f(2) = 4 \\le (1 + 9)/2 = 5$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ineq-05",
+   "topic": "inequalities",
+   "subtopic": "Common inequalities (AM-GM, Jensen)",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "For $x > 0$, what is the minimum value of $2x + \\dfrac{8}{x^2}$?",
+   "answer": 6,
+   "tolerance": 0,
+   "hint": "Write 2x as x + x so that the product of three terms is constant.",
+   "explanation": "$x + x + \\frac{8}{x^2} \\ge 3\\sqrt[3]{8} = 6$, with equality when $x = 8/x^2$, i.e. x = 2.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prob-02",
+   "topic": "probability",
+   "subtopic": "Independent and dependent events",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "A fair coin is tossed 3 times. What is the probability of at least one head? Give a decimal.",
+   "answer": 0.875,
+   "tolerance": 0.001,
+   "hint": "Use the complement: no heads at all.",
+   "explanation": "P(no heads) = $(1/2)^3 = 1/8$, so P(at least one) $= 7/8 = 0.875$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prob-03",
+   "topic": "probability",
+   "subtopic": "Independent and dependent events",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A bag has 5 red and 3 blue marbles. Two are drawn without replacement. What is the probability both are red?",
+   "options": [
+    "$25/64$",
+    "$5/14$",
+    "$5/16$",
+    "$3/8$"
+   ],
+   "answer": 1,
+   "hint": "The second draw depends on the first.",
+   "explanation": "$\\frac58 \\cdot \\frac47 = \\frac{20}{56} = \\frac{5}{14}$. The draws are dependent because the first marble is not returned.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "prob-07",
+   "topic": "probability",
+   "subtopic": "Independent and dependent events",
+   "difficulty": 2,
+   "type": "multi",
+   "prompt": "A fair die is rolled once. Let A = 'even number' and B = 'number at most 4'. Select every true statement.",
+   "options": [
+    "P(A) = 1/2",
+    "P(A and B) = 1/3",
+    "A and B are independent",
+    "A and B are mutually exclusive"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "hint": "Compute P(A)P(B) and compare it to P(A and B).",
+   "explanation": "P(A) = 3/6, P(B) = 4/6, A and B = {2, 4} so 2/6 = 1/3. Since $\\frac12 \\cdot \\frac23 = \\frac13$, they are independent. They share outcomes, so they are not mutually exclusive.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "bayes-01",
+   "topic": "bayes",
+   "subtopic": "Applications of Bayes' theorem",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "1% of people have a condition. A test detects it in 90% of people who have it, and wrongly flags 9% of people who do not. A person tests positive. What is the probability they have the condition? Give a decimal to 2 places.",
+   "answer": 0.09,
+   "tolerance": 0.006,
+   "hint": "Imagine 1000 people. How many true and false positives are there?",
+   "explanation": "Out of 1000: 10 have it and 9 test positive. Of the 990 without it, about 89.1 test positive. $P = 9 / (9 + 89.1) \\approx 0.092$. Low prevalence makes most positives false.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "bayes-02",
+   "topic": "bayes",
+   "subtopic": "Applications of Bayes' theorem",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Box A has 3 red and 1 blue ball. Box B has 1 red and 3 blue. You pick a box at random and draw a red ball. What is the probability it came from Box A?",
+   "options": [
+    "$1/2$",
+    "$2/3$",
+    "$3/4$",
+    "$3/5$"
+   ],
+   "answer": 2,
+   "hint": "Compare P(red and A) with P(red).",
+   "explanation": "$P(A|R) = \\frac{0.5 \\cdot 0.75}{0.5 \\cdot 0.75 + 0.5 \\cdot 0.25} = \\frac{0.375}{0.5} = 0.75$.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "bayes-03",
+   "topic": "bayes",
+   "subtopic": "Applications of Bayes' theorem",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Machine M1 makes 60% of a factory's parts with a 2% defect rate. M2 makes 40% with a 5% defect rate. A random part is defective. What is the probability M2 made it?",
+   "answer": 0.625,
+   "tolerance": 0.002,
+   "hint": "P(defective) = 0.6(0.02) + 0.4(0.05).",
+   "explanation": "$P(M2|D) = \\frac{0.4 \\cdot 0.05}{0.6 \\cdot 0.02 + 0.4 \\cdot 0.05} = \\frac{0.02}{0.032} = 0.625$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "desc-03",
+   "topic": "descriptive",
+   "subtopic": "Mean, median, mode, variance, percentile",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Find the population variance of 2, 4, 4, 4, 5, 5, 7, 9.",
+   "answer": 4,
+   "tolerance": 0,
+   "hint": "Find the mean, then average the squared deviations.",
+   "explanation": "Mean = 5. Squared deviations: 9, 1, 1, 1, 0, 0, 4, 16, total 32. Variance $= 32/8 = 4$ (standard deviation 2).",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "desc-05",
+   "topic": "descriptive",
+   "subtopic": "Mean, median, mode, variance, percentile",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "A dataset has variance 4. Every value is multiplied by 3. What is the new variance?",
+   "answer": 36,
+   "tolerance": 0,
+   "hint": "Variance scales with the square of the multiplier.",
+   "explanation": "$\\text{Var}(3X) = 9\\,\\text{Var}(X) = 36$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "desc-06",
+   "topic": "descriptive",
+   "subtopic": "Mean, median, mode, variance, percentile",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Monthly salaries in a small company: eight people earn around 30,000 and the founder earns 9,00,000. Which statistic best describes a typical salary?",
+   "options": [
+    "Mean",
+    "Median",
+    "Variance",
+    "Range"
+   ],
+   "answer": 1,
+   "hint": "Which measure ignores how extreme the largest value is?",
+   "explanation": "The median is resistant to outliers. The mean is dragged far upward by one extreme value.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "corr-01",
+   "topic": "correlation",
+   "subtopic": "Correlation and causation",
+   "difficulty": 1,
+   "type": "mcq",
+   "prompt": "Across months, ice cream sales and drowning incidents are positively correlated. What is the most reasonable explanation?",
+   "options": [
+    "Ice cream causes drowning",
+    "Drowning causes ice cream sales",
+    "Hot weather increases both",
+    "The correlation must be a data error"
+   ],
+   "answer": 2,
+   "hint": "Look for a third variable.",
+   "explanation": "Temperature is a confounder. It raises both swimming (and therefore drowning) and ice cream sales. Correlation alone does not establish causation.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "corr-03",
+   "topic": "correlation",
+   "subtopic": "Correlation and causation",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "For the points (-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4) on y = x^2, the correlation r is 0. What does this show?",
+   "options": [
+    "x and y are independent",
+    "r only measures linear association",
+    "The data has an error",
+    "y does not depend on x"
+   ],
+   "answer": 1,
+   "hint": "y is completely determined by x here.",
+   "explanation": "y depends perfectly on x, but the relationship is symmetric and not linear, so the linear correlation is zero. Zero correlation does not imply independence.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "corr-04",
+   "topic": "correlation",
+   "subtopic": "Independent variables",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "X and Y are independent random variables with Var(X) = 4 and Var(Y) = 9. What is Var(X - Y)?",
+   "answer": 13,
+   "tolerance": 0,
+   "hint": "Variances of independent variables add, even for a difference.",
+   "explanation": "$\\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y) = 13$, because $\\text{Var}(-Y) = \\text{Var}(Y)$ and the covariance is zero.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mat-01",
+   "topic": "matrices",
+   "subtopic": "Matrix addition, multiplication and inverse",
+   "difficulty": 1,
+   "type": "mcq",
+   "prompt": "A is a 2x3 matrix and B is a 3x4 matrix. What is the shape of AB?",
+   "options": [
+    "3x3",
+    "2x4",
+    "4x2",
+    "AB is undefined"
+   ],
+   "answer": 1,
+   "hint": "Inner dimensions must match; the outer ones survive.",
+   "explanation": "(2x3)(3x4) gives 2x4.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mat-03",
+   "topic": "matrices",
+   "subtopic": "Matrix addition, multiplication and inverse",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "What is the inverse of $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$?",
+   "options": [
+    "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$",
+    "$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$",
+    "$\\begin{pmatrix}1/2&1\\\\1/5&1/3\\end{pmatrix}$",
+    "$\\begin{pmatrix}3&1\\\\5&2\\end{pmatrix}$"
+   ],
+   "answer": 0,
+   "hint": "For 2x2: swap the diagonal, negate the off-diagonal, divide by ad - bc.",
+   "explanation": "$ad - bc = 6 - 5 = 1$, so the inverse is $\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$. Check: the product with the original is the identity.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mat-06",
+   "topic": "matrices",
+   "subtopic": "Matrix addition, multiplication and inverse",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "For which value of k is $\\begin{pmatrix}k&2\\\\3&6\\end{pmatrix}$ not invertible?",
+   "answer": 1,
+   "tolerance": 0,
+   "hint": "A 2x2 matrix is not invertible when ad - bc = 0.",
+   "explanation": "$6k - 6 = 0$ gives k = 1. Then the rows (1, 2) and (3, 6) are multiples of each other.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "sys-02",
+   "topic": "linear-systems",
+   "subtopic": "Solving systems of linear equations",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Solve 2x + 3y = 12 and x - y = 1. What is xy?",
+   "answer": 6,
+   "tolerance": 0,
+   "hint": "Substitute x = 1 + y.",
+   "explanation": "$2(1 + y) + 3y = 12$ gives y = 2, x = 3, so xy = 6.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "sys-03",
+   "topic": "linear-systems",
+   "subtopic": "Solving systems of linear equations",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "How many solutions does the system x + 2y = 3, 2x + 4y = 7 have?",
+   "options": [
+    "Exactly one",
+    "None",
+    "Infinitely many",
+    "Exactly two"
+   ],
+   "answer": 1,
+   "hint": "Double the first equation and compare.",
+   "explanation": "Doubling the first gives 2x + 4y = 6, which contradicts 2x + 4y = 7. The lines are parallel, so there is no solution.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "sys-04",
+   "topic": "linear-systems",
+   "subtopic": "Solving systems of linear equations",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Solve x + y + z = 6, x - y + z = 2, 2x + y - z = 1. What is z?",
+   "answer": 3,
+   "tolerance": 0,
+   "hint": "Subtract the second equation from the first to isolate y.",
+   "explanation": "Subtracting gives 2y = 4, y = 2. Then x + z = 4 and 2x - z = -1. Adding: 3x = 3, x = 1, z = 3.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lp-01",
+   "topic": "linear-opt",
+   "subtopic": "Linear optimization with constraints",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Maximise 3x + 2y subject to x + y <= 4, x + 3y <= 6, x >= 0, y >= 0.",
+   "answer": 12,
+   "tolerance": 0,
+   "hint": "Evaluate the objective at each corner of the feasible region.",
+   "explanation": "Corners: (0,0) gives 0, (4,0) gives 12, (0,2) gives 4, (3,1) gives 11. The maximum is 12 at (4, 0).",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lp-03",
+   "topic": "linear-opt",
+   "subtopic": "Linear optimization with constraints",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "A bakery makes cakes (2 kg flour, 1 kg sugar, profit Rs 30) and loaves (1 kg flour, 1 kg sugar, profit Rs 20). It has 10 kg flour and 7 kg sugar. What is the maximum profit in rupees?",
+   "answer": 170,
+   "tolerance": 0,
+   "hint": "Find where 2c + b = 10 meets c + b = 7.",
+   "explanation": "Corners: (0,0) Rs 0, (5,0) Rs 150, (0,7) Rs 140, (3,4) Rs 170. Best: 3 cakes and 4 loaves.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lp-04",
+   "topic": "linear-opt",
+   "subtopic": "Linear optimization with constraints",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Minimise 4x + 5y subject to x + y >= 5, x >= 1, y >= 1.",
+   "answer": 21,
+   "tolerance": 0,
+   "hint": "The region is unbounded, but a minimum still sits at a corner.",
+   "explanation": "Corners are (4, 1) with cost 21 and (1, 4) with cost 24. Moving further out only increases cost, so the minimum is 21.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ext-02",
+   "topic": "extrema",
+   "subtopic": "Maxima and minima in simple scenarios",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "60 m of fencing encloses a rectangle against a straight wall (no fence on the wall side). What is the maximum area in square metres?",
+   "answer": 450,
+   "tolerance": 0,
+   "hint": "If the two sides touching the wall are x, the third is 60 - 2x.",
+   "explanation": "$A = x(60 - 2x)$, maximised at x = 15, giving $15 \\times 30 = 450$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ext-03",
+   "topic": "extrema",
+   "subtopic": "Maxima and minima in simple scenarios",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the minimum value of $f(x) = x^3 - 3x$ on the interval $[0, 2]$?",
+   "answer": -2,
+   "tolerance": 0,
+   "hint": "Check critical points and both endpoints.",
+   "explanation": "$f'(x) = 3x^2 - 3 = 0$ at x = 1 with f(1) = -2. Endpoints give f(0) = 0 and f(2) = 2. Minimum -2.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "ext-05",
+   "topic": "extrema",
+   "subtopic": "Maxima and minima in simple scenarios",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Which value of c minimises $(c - 2)^2 + (c - 3)^2 + (c - 7)^2 + (c - 8)^2$?",
+   "answer": 5,
+   "tolerance": 0,
+   "hint": "Differentiate and set to zero, or recall what minimises squared error.",
+   "explanation": "The derivative is $2\\sum(c - a_i) = 0$, so c is the mean, $(2 + 3 + 7 + 8)/4 = 5$. This is why least squares produces averages.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "base-02",
+   "topic": "base-n",
+   "subtopic": "Base-n coding",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "What is decimal 200 in hexadecimal?",
+   "options": [
+    "C8",
+    "B8",
+    "D0",
+    "C4"
+   ],
+   "answer": 0,
+   "hint": "Divide by 16: quotient and remainder.",
+   "explanation": "200 = 12 x 16 + 8. 12 is C in hex, so 200 = C8.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "base-03",
+   "topic": "base-n",
+   "subtopic": "Base-n coding",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the minimum number of bits needed to give 1000 items distinct binary codes?",
+   "answer": 10,
+   "tolerance": 0,
+   "hint": "n bits give $2^n$ codes.",
+   "explanation": "$2^9 = 512 < 1000 \\le 1024 = 2^{10}$, so 10 bits.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "base-05",
+   "topic": "base-n",
+   "subtopic": "Base-n coding",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "In some base b, the numeral 121 represents decimal 49. What is b?",
+   "answer": 6,
+   "tolerance": 0,
+   "hint": "$121_b = b^2 + 2b + 1$. Factor it.",
+   "explanation": "$(b + 1)^2 = 49$, so b = 6. Check: 36 + 12 + 1 = 49.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "struct-02",
+   "topic": "structures",
+   "subtopic": "Tabular data, hierarchies, entity-relationship graphs",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "An organisation has 1 CEO, who manages 3 VPs. Each VP manages 4 managers, and each manager leads 5 engineers. How many people are in the organisation?",
+   "answer": 76,
+   "tolerance": 0,
+   "hint": "Count each level of the hierarchy separately.",
+   "explanation": "1 + 3 + 12 + 60 = 76.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "struct-03",
+   "topic": "structures",
+   "subtopic": "Tabular data, hierarchies, entity-relationship graphs",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Each student can enrol in many courses and each course has many students. What kind of relationship is this in an entity-relationship diagram?",
+   "options": [
+    "One-to-one",
+    "One-to-many",
+    "Many-to-many",
+    "Hierarchical"
+   ],
+   "answer": 2,
+   "hint": "Count the possible partners on each side.",
+   "explanation": "Many on both sides. In a database this is usually stored with a separate enrolment table linking student and course IDs.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "struct-06",
+   "topic": "structures",
+   "subtopic": "Tabular data, hierarchies, entity-relationship graphs",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "An undirected graph has 7 edges. What is the sum of the degrees of all its vertices?",
+   "answer": 14,
+   "tolerance": 0,
+   "hint": "Each edge touches two vertices.",
+   "explanation": "Every edge adds 1 to the degree of each endpoint, so the sum is $2 \\times 7 = 14$ (the handshake lemma).",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "chart-02",
+   "topic": "charts",
+   "subtopic": "Interpreting bar graphs, histograms, pie charts, scatter plots",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "When is a histogram more appropriate than a bar chart?",
+   "options": [
+    "Comparing sales of five products",
+    "Showing how exam scores (0 to 100) are distributed",
+    "Comparing populations of states",
+    "Showing the share of each transport mode"
+   ],
+   "answer": 1,
+   "hint": "Histograms are for one continuous variable split into bins.",
+   "explanation": "Scores are continuous, so we bin them (0-10, 10-20, ...) and show counts per bin. The others are categorical comparisons.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "chart-03",
+   "topic": "charts",
+   "subtopic": "Drawing insights and identifying trends",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A bar chart's y-axis starts at 95 instead of 0, and shows two bars at 96 and 98. What is the main risk?",
+   "options": [
+    "The values are wrong",
+    "The difference looks much larger than it is",
+    "The bars are in the wrong order",
+    "There is no risk"
+   ],
+   "answer": 1,
+   "hint": "Compare bar heights to the actual ratio of values.",
+   "explanation": "Visually one bar is three times taller (3 vs 1 above the baseline), though the real difference is about 2%. Truncated axes exaggerate differences.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "chart-06",
+   "topic": "charts",
+   "subtopic": "Interpreting bar graphs, histograms, pie charts, scatter plots",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A histogram has a long tail to the right. Typically, how do the mean and median compare?",
+   "options": [
+    "Mean < median",
+    "Mean = median",
+    "Mean > median",
+    "Cannot compare"
+   ],
+   "answer": 2,
+   "hint": "Large values in the tail pull one of these upward.",
+   "explanation": "Right-skewed data has a few large values that pull the mean above the median.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mlb-02",
+   "topic": "ml-basics",
+   "subtopic": "Train-test process",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A model scores 99% accuracy on its training data but 61% on the test data. What is the most likely explanation?",
+   "options": [
+    "The test set is too large",
+    "The model has fitted details of the training data that do not generalise",
+    "The model is too simple to learn the pattern",
+    "Accuracy is the wrong unit"
+   ],
+   "answer": 1,
+   "hint": "Compare the gap between the two numbers.",
+   "explanation": "A large train-test gap means the model captured noise or quirks of the training examples instead of the underlying rule.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mlb-04",
+   "topic": "ml-basics",
+   "subtopic": "Purpose of loss functions",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "A model predicts 3 and 5 for two examples whose true values are 2 and 7. What is the mean squared error loss?",
+   "answer": 2.5,
+   "tolerance": 0.001,
+   "hint": "Square each error, then average.",
+   "explanation": "Errors are 1 and -2. Squares: 1 and 4. Mean $= 2.5$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "mlb-05",
+   "topic": "ml-basics",
+   "subtopic": "Train-test process",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "Before splitting, a student scales every feature using the mean and standard deviation of the WHOLE dataset, then splits into train and test. What is the problem?",
+   "options": [
+    "There is no problem",
+    "Information about the test set has leaked into training, so the test score may be optimistic",
+    "Scaling makes the model less accurate",
+    "The test set becomes too small"
+   ],
+   "answer": 1,
+   "hint": "Did the training process get to see anything about the test examples?",
+   "explanation": "The scaling statistics used test values. Fit preprocessing on training data only, then apply it to the test data.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "rm-02",
+   "topic": "regression-metrics",
+   "subtopic": "RMSE and MAE",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Predictions [2, 4, 6] for true values [3, 4, 8]. What is the RMSE? Give 2 decimals.",
+   "answer": 1.29,
+   "tolerance": 0.006,
+   "hint": "Square, average, then take the square root.",
+   "explanation": "Squared errors 1, 0, 4. Mean $= 5/3$. RMSE $= \\sqrt{5/3} \\approx 1.29$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "rm-03",
+   "topic": "regression-metrics",
+   "subtopic": "RMSE and MAE",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Which is always true for the same set of errors?",
+   "options": [
+    "RMSE <= MAE",
+    "RMSE >= MAE",
+    "RMSE = MAE",
+    "No fixed relationship"
+   ],
+   "answer": 1,
+   "hint": "The root mean square of numbers is never below their mean.",
+   "explanation": "RMSE >= MAE, with equality only when every error has the same magnitude.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "rm-05",
+   "topic": "regression-metrics",
+   "subtopic": "RMSE and MAE",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Five predictions have absolute errors 1, 1, 1, 1 and 6. What is the RMSE? Give 2 decimals.",
+   "answer": 2.83,
+   "tolerance": 0.006,
+   "hint": "Sum of squares is 4 + 36.",
+   "explanation": "Mean squared error $= 40/5 = 8$, RMSE $= \\sqrt8 \\approx 2.83$. MAE is only 2, so the single outlier opens a gap between the metrics.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "cm-02",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "TP = 40, FP = 10, FN = 20, TN = 30. What is the precision?",
+   "answer": 0.8,
+   "tolerance": 0.001,
+   "hint": "Of everything predicted positive, how much was right?",
+   "explanation": "$40 / (40 + 10) = 0.8$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "cm-04",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Precision = 0.8 and recall = 2/3. What is the F1 score? Give 2 decimals.",
+   "answer": 0.73,
+   "tolerance": 0.006,
+   "hint": "F1 is the harmonic mean: 2PR / (P + R).",
+   "explanation": "$\\frac{2 \\cdot 0.8 \\cdot 0.667}{0.8 + 0.667} \\approx 0.727$. Equivalently $\\frac{2TP}{2TP + FP + FN} = 80/110$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "cm-05",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "99% of transactions are legitimate. A model labels EVERY transaction legitimate. Which is true when fraud is the positive class?",
+   "options": [
+    "Accuracy 99%, recall 99%",
+    "Accuracy 99%, recall 0",
+    "Accuracy 1%, recall 100%",
+    "Accuracy 50%, recall 50%"
+   ],
+   "answer": 1,
+   "hint": "How many frauds does it catch?",
+   "explanation": "It is right on 99% of cases but finds no fraud at all. Accuracy is misleading on imbalanced data.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "roc-03",
+   "topic": "roc-auc",
+   "subtopic": "ROC curve and AUC (basic interpretation)",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "You lower the decision threshold of a probabilistic classifier. What happens to TPR and FPR?",
+   "options": [
+    "Both stay the same or increase",
+    "Both decrease",
+    "TPR increases, FPR decreases",
+    "TPR decreases, FPR increases"
+   ],
+   "answer": 0,
+   "hint": "More examples get labelled positive.",
+   "explanation": "Labelling more cases positive can only find more true positives and more false positives, so both rates rise or stay put.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "roc-04",
+   "topic": "roc-auc",
+   "subtopic": "ROC curve and AUC (basic interpretation)",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Positive examples have scores 0.9, 0.7, 0.4. Negative examples have 0.8, 0.3. AUC equals the fraction of (positive, negative) pairs where the positive scores higher. Compute it to 2 decimals.",
+   "answer": 0.67,
+   "tolerance": 0.006,
+   "hint": "There are 3 x 2 = 6 pairs.",
+   "explanation": "0.9 beats both, 0.7 beats 0.3 only, 0.4 beats 0.3 only: 4 of 6 pairs, AUC $\\approx 0.67$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "roc-05",
+   "topic": "roc-auc",
+   "subtopic": "ROC curve and AUC (basic interpretation)",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A model has AUC = 0.2 on a test set. What could you do?",
+   "options": [
+    "Nothing; it is useless",
+    "Invert its predictions to get AUC 0.8",
+    "Lower the threshold to raise AUC",
+    "Add more test data until AUC reaches 0.5"
+   ],
+   "answer": 1,
+   "hint": "It is consistently wrong in a useful way.",
+   "explanation": "AUC below 0.5 means positives are systematically ranked below negatives. Flipping scores gives 1 - 0.2 = 0.8. Threshold changes do not alter AUC.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lr-02",
+   "topic": "linear-regression",
+   "subtopic": "Linear regression",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Fit a least-squares line to (1, 2), (2, 3), (3, 5). The slope is $m = \\frac{\\sum (x - \\bar x)(y - \\bar y)}{\\sum (x - \\bar x)^2}$. What is m?",
+   "answer": 1.5,
+   "tolerance": 0.001,
+   "hint": "Means are 2 and 10/3.",
+   "explanation": "Deviations of x: -1, 0, 1. Of y: -4/3, -1/3, 5/3. Numerator $= 4/3 + 0 + 5/3 = 3$; denominator $= 2$. m = 1.5.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lr-04",
+   "topic": "linear-regression",
+   "subtopic": "Linear regression",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A least-squares line with an intercept always passes through which point?",
+   "options": [
+    "The origin",
+    "$(\\bar x, \\bar y)$",
+    "The first data point",
+    "The point with the largest y"
+   ],
+   "answer": 1,
+   "hint": "Look at the intercept formula.",
+   "explanation": "$b = \\bar y - m\\bar x$ rearranges to $\\bar y = m\\bar x + b$, so the mean point lies on the line.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lr-06",
+   "topic": "linear-regression",
+   "subtopic": "Linear regression",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "One extreme outlier is added to a dataset. Why does a least-squares line move a lot towards it?",
+   "options": [
+    "Least squares ignores outliers",
+    "Squared errors make a large residual very costly, so the line shifts to reduce it",
+    "The intercept is fixed",
+    "Outliers increase the number of parameters"
+   ],
+   "answer": 1,
+   "hint": "Compare the cost of an error of 10 to ten errors of 1.",
+   "explanation": "One residual of 10 costs 100, as much as a hundred residuals of 1. Minimising the sum pulls the line towards the outlier.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lc-01",
+   "topic": "linear-classifier",
+   "subtopic": "Linear classifier",
+   "difficulty": 1,
+   "type": "mcq",
+   "prompt": "A classifier outputs +1 if $2x_1 - x_2 + 1 > 0$, else -1. What does it output for the point (1, 4)?",
+   "options": [
+    "+1",
+    "-1",
+    "0",
+    "Undefined"
+   ],
+   "answer": 1,
+   "hint": "Evaluate the expression.",
+   "explanation": "$2 - 4 + 1 = -1 < 0$, so the output is -1.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lc-04",
+   "topic": "linear-classifier",
+   "subtopic": "Linear classifier",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Points (0,0) and (1,1) are class A; (0,1) and (1,0) are class B. Can a single linear classifier separate them perfectly?",
+   "options": [
+    "Yes, with the line x1 = 0.5",
+    "Yes, with the line x1 + x2 = 1",
+    "No, the classes are not linearly separable",
+    "Yes, with any line"
+   ],
+   "answer": 2,
+   "hint": "This is the XOR pattern.",
+   "explanation": "Any line that puts both A points on one side puts at least one B point there too. XOR needs a non-linear boundary or new features (e.g. $x_1 x_2$).",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "lc-05",
+   "topic": "linear-classifier",
+   "subtopic": "Linear classifier",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Perceptron rule: if a point x with label y (+1 or -1) is misclassified, set w = w + y x and b = b + y. Start with w = (0, 0), b = 0. The point x = (2, 1), y = +1 is misclassified and you update once. What is the new score $w \\cdot x + b$ for the point (1, 1)?",
+   "answer": 4,
+   "tolerance": 0,
+   "hint": "After the update w = (2, 1) and b = 1.",
+   "explanation": "w = (2, 1), b = 1. Score at (1, 1): 2 + 1 + 1 = 4.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "knn-02",
+   "topic": "knn",
+   "subtopic": "K-nearest neighbours",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "A query's neighbours, sorted by distance: 1.0 red, 1.5 blue, 2.0 blue, 3.0 red, 3.5 red. What do 1-NN and 3-NN predict?",
+   "options": [
+    "1-NN red, 3-NN red",
+    "1-NN red, 3-NN blue",
+    "1-NN blue, 3-NN red",
+    "1-NN blue, 3-NN blue"
+   ],
+   "answer": 1,
+   "hint": "Take the first k labels and vote.",
+   "explanation": "1-NN: nearest is red. 3-NN: red, blue, blue, majority blue. (5-NN would be red again.) The choice of k matters.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "knn-05",
+   "topic": "knn",
+   "subtopic": "K-nearest neighbours",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Features are annual income (in rupees, up to 10,00,000) and age (in years, up to 80). Before using KNN, what should you usually do?",
+   "options": [
+    "Nothing, KNN handles scales automatically",
+    "Rescale features to comparable ranges",
+    "Remove the age feature",
+    "Use k = 1"
+   ],
+   "answer": 1,
+   "hint": "Which feature would dominate the distance?",
+   "explanation": "Income differences in lakhs would swamp age differences of a few years. Standardising or min-max scaling lets both features count.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "knn-06",
+   "topic": "knn",
+   "subtopic": "K-nearest neighbours",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "For a KNN classifier, what happens when k equals the size of the training set?",
+   "options": [
+    "It memorises the data perfectly",
+    "It always predicts the most common class",
+    "It becomes a linear classifier",
+    "It cannot make predictions"
+   ],
+   "answer": 1,
+   "hint": "Every query gets the same neighbours.",
+   "explanation": "All points vote for every query, so the prediction is always the majority class. Very large k underfits; very small k is sensitive to noise.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "dt-02",
+   "topic": "decision-trees",
+   "subtopic": "Decision trees",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Entropy is $H = -\\sum p_i \\log_2 p_i$. What is the entropy of a node with 4 positive and 4 negative examples?",
+   "answer": 1,
+   "tolerance": 0.001,
+   "hint": "Both classes have probability 1/2.",
+   "explanation": "$-2 \\cdot \\frac12 \\log_2 \\frac12 = 1$ bit, the maximum for two classes.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "dt-03",
+   "topic": "decision-trees",
+   "subtopic": "Decision trees",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "Gini impurity is $1 - \\sum p_i^2$. What is it for a node with 3 positive and 1 negative example?",
+   "answer": 0.375,
+   "tolerance": 0.001,
+   "hint": "p = 0.75 and 0.25.",
+   "explanation": "$1 - (0.5625 + 0.0625) = 0.375$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "dt-04",
+   "topic": "decision-trees",
+   "subtopic": "Decision trees",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "A parent node has 4 positive and 4 negative examples (entropy 1). A split gives a left child (3+, 1-) and a right child (1+, 3-). Information gain = parent entropy - weighted child entropy. Compute it to 2 decimals. ($\\log_2 3 \\approx 1.585$)",
+   "answer": 0.19,
+   "tolerance": 0.006,
+   "hint": "Each child has entropy $-(0.75\\log_2 0.75 + 0.25\\log_2 0.25)$.",
+   "explanation": "Child entropy $\\approx 0.811$ for both, weighted average 0.811. Gain $\\approx 1 - 0.811 = 0.189$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "km-02",
+   "topic": "kmeans",
+   "subtopic": "K-means clustering",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "1-D points: 1, 2, 3, 10, 11, 12. Initial centroids are 1 and 4. After one assignment and one update step, where is the second centroid?",
+   "answer": 9,
+   "tolerance": 0,
+   "hint": "Point 3 is closer to 4 than to 1.",
+   "explanation": "Cluster 1: {1, 2} with mean 1.5. Cluster 2: {3, 10, 11, 12} with mean 9. A second iteration would move 3 to cluster 1.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "km-04",
+   "topic": "kmeans",
+   "subtopic": "K-means clustering",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Two runs of K-means on the same data give different clusters. Why?",
+   "options": [
+    "K-means is broken",
+    "It converges to a local optimum that depends on the initial centroids",
+    "The data changed between runs",
+    "K-means is a supervised algorithm"
+   ],
+   "answer": 1,
+   "hint": "Where does each run start?",
+   "explanation": "K-means is guaranteed to converge, but not to the global optimum. Running several initialisations and keeping the lowest-cost result is standard.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "km-05",
+   "topic": "kmeans",
+   "subtopic": "K-means clustering",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "Plotting within-cluster sum of squares against k, the curve drops steeply until k = 3 and then flattens. What does the 'elbow' heuristic suggest?",
+   "options": [
+    "k = 1",
+    "k = 3",
+    "k = the largest value tried",
+    "k = number of points"
+   ],
+   "answer": 1,
+   "hint": "Beyond the bend, adding clusters gives little improvement.",
+   "explanation": "Cost always decreases with k (it hits 0 when every point is its own cluster), so we look for diminishing returns: k = 3.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pca-03",
+   "topic": "pca",
+   "subtopic": "Principal component analysis",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "The covariance matrix of a 3-feature dataset has eigenvalues 6, 3 and 1. What fraction of total variance do the first two components explain?",
+   "answer": 0.9,
+   "tolerance": 0.001,
+   "hint": "Each eigenvalue is the variance along its component.",
+   "explanation": "(6 + 3) / (6 + 3 + 1) = 0.9.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pca-04",
+   "topic": "pca",
+   "subtopic": "Principal component analysis",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "Every data point lies exactly on the line y = 2x. Which describes the PCA result?",
+   "options": [
+    "PC1 is along (1, 0) and both components have equal variance",
+    "PC1 is along (1, 2) normalised, and the second component has zero variance",
+    "PC1 is along (2, -1)",
+    "PCA cannot be applied"
+   ],
+   "answer": 1,
+   "hint": "Along which direction does the data spread?",
+   "explanation": "All variation is along the line's direction (1, 2). Perpendicular to it there is none, so PC2's variance is 0 and one dimension suffices.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pca-06",
+   "topic": "pca",
+   "subtopic": "Principal component analysis",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Eigenvalues of a covariance matrix are 50, 30, 12, 5, 3. How many leading components are needed to explain at least 95% of the variance?",
+   "answer": 4,
+   "tolerance": 0,
+   "hint": "The total is 100. Accumulate from the largest.",
+   "explanation": "Cumulative: 50, 80, 92, 97. Four components reach 97%.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "hc-02",
+   "topic": "hierarchical",
+   "subtopic": "Hierarchical clustering",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "In single linkage, the distance between two clusters is:",
+   "options": [
+    "The distance between their centroids",
+    "The smallest distance between a point in one and a point in the other",
+    "The largest such distance",
+    "The number of points in both"
+   ],
+   "answer": 1,
+   "hint": "Single link: one closest pair.",
+   "explanation": "Single linkage uses the minimum pairwise distance. Complete linkage uses the maximum; average linkage uses the mean.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "hc-04",
+   "topic": "hierarchical",
+   "subtopic": "Hierarchical clustering",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Same points 1, 2, 6, 7, 15 but with complete linkage (maximum pairwise distance). At what height does the final merge happen?",
+   "answer": 14,
+   "tolerance": 0,
+   "hint": "{1,2} and {6,7} merge at complete distance 6, which is less than {6,7} to 15 (9).",
+   "explanation": "Merges: {1,2} at 1, {6,7} at 1, {1,2,6,7} at 6, then with 15 at the farthest distance 15 - 1 = 14.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "hc-05",
+   "topic": "hierarchical",
+   "subtopic": "Hierarchical clustering",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "For points 1, 2, 6, 7, 15 with single linkage (merges at heights 1, 1, 4, 8), how many clusters remain if you cut the dendrogram at height 5?",
+   "answer": 2,
+   "tolerance": 0,
+   "hint": "Keep every merge that happened below 5.",
+   "explanation": "Merges at 1, 1 and 4 are kept; the merge at 8 is cut. Clusters: {1, 2, 6, 7} and {15}.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "nb-02",
+   "topic": "naive-bayes",
+   "subtopic": "Naive Bayes",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "P(spam) = 0.4, P(w1|spam) = 0.5, P(w2|spam) = 0.2. P(ham) = 0.6, P(w1|ham) = 0.1, P(w2|ham) = 0.3. An email contains w1 and w2. Using Naive Bayes, what is P(spam | w1, w2)? Give 2 decimals.",
+   "answer": 0.69,
+   "tolerance": 0.006,
+   "hint": "Unnormalised scores: 0.4 x 0.5 x 0.2 and 0.6 x 0.1 x 0.3.",
+   "explanation": "Spam score 0.04, ham score 0.018. $P = 0.04 / 0.058 \\approx 0.69$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "nb-03",
+   "topic": "naive-bayes",
+   "subtopic": "Naive Bayes",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "A word never appears in any training spam email. Without adjustment, what happens when a new email containing that word is scored for the spam class?",
+   "options": [
+    "Nothing changes",
+    "The spam probability becomes exactly zero, whatever the other words say",
+    "The spam probability becomes 1",
+    "The word is treated as a stop word"
+   ],
+   "answer": 1,
+   "hint": "Multiply anything by zero.",
+   "explanation": "$P(word | spam) = 0$ zeroes the product. Laplace (add-one) smoothing adds a small count to every word to avoid this.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "nb-04",
+   "topic": "naive-bayes",
+   "subtopic": "Naive Bayes",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "With Laplace smoothing, $P(w | c) = \\frac{\\text{count}(w, c) + 1}{\\text{total words in } c + V}$. A word appears 3 times in spam, spam contains 20 words in total, and the vocabulary size V is 10. Give P(w | spam) to 3 decimals.",
+   "answer": 0.133,
+   "tolerance": 0.0006,
+   "hint": "(3 + 1) / (20 + 10).",
+   "explanation": "$4/30 \\approx 0.133$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pr-02",
+   "topic": "pagerank",
+   "subtopic": "PageRank",
+   "difficulty": 1,
+   "type": "numeric",
+   "prompt": "Three pages link in a cycle: A to B, B to C, C to A. Without damping, what is the stationary PageRank of A? Give 2 decimals.",
+   "answer": 0.33,
+   "tolerance": 0.006,
+   "hint": "The structure is symmetric.",
+   "explanation": "Every page receives all of one neighbour's score, so all equal 1/3.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pr-03",
+   "topic": "pagerank",
+   "subtopic": "PageRank",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "Links: A to B, A to C, B to C, C to A. Without damping, PageRank satisfies PR(B) = PR(A)/2, PR(C) = PR(A)/2 + PR(B), PR(A) = PR(C), with scores summing to 1. What is PR(B)?",
+   "answer": 0.2,
+   "tolerance": 0.001,
+   "hint": "Let PR(A) = a and express the others in terms of a.",
+   "explanation": "B = a/2, C = a/2 + a/2 = a. Total $a + a/2 + a = 2.5a = 1$, so a = 0.4 and PR(B) = 0.2.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "pr-05",
+   "topic": "pagerank",
+   "subtopic": "PageRank",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "PR(p) = (1 - d)/N + d x sum of PR(q)/L(q) over pages q linking to p, where L(q) is q's number of outlinks. Pages: A to B; B to A; C to A and C to B. N = 3, d = 0.85, all scores start at 1/3. After one update, what is PR(A)? Give 3 decimals.",
+   "answer": 0.475,
+   "tolerance": 0.0015,
+   "hint": "A receives B's full share and half of C's.",
+   "explanation": "$0.05 + 0.85(\\frac13 + \\frac16) = 0.05 + 0.425 = 0.475$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "tf-02",
+   "topic": "tfidf",
+   "subtopic": "TF-IDF ranking",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "TF = count / document length, IDF = $\\log_{10}(N / df)$. A word appears 3 times in a 100-word document. It occurs in 10 of 1000 documents. What is its TF-IDF?",
+   "answer": 0.06,
+   "tolerance": 0.0006,
+   "hint": "TF = 0.03 and IDF = log10(100).",
+   "explanation": "$0.03 \\times 2 = 0.06$.",
+   "verification": "computed",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "tf-04",
+   "topic": "tfidf",
+   "subtopic": "TF-IDF ranking",
+   "difficulty": 3,
+   "type": "mcq",
+   "prompt": "Query: 'neural network'. IDF(neural) = 2, IDF(network) = 0.5. Document A: TF(neural) = 0.01, TF(network) = 0.10. Document B: TF(neural) = 0.04, TF(network) = 0.02. Scoring a document by the sum of TF-IDF of the query words, which ranks higher?",
+   "options": [
+    "A",
+    "B",
+    "They tie",
+    "Cannot tell"
+   ],
+   "answer": 1,
+   "hint": "Compute both sums.",
+   "explanation": "A: 0.02 + 0.05 = 0.07. B: 0.08 + 0.01 = 0.09. B wins because it uses the rarer, more informative word more often.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "tf-05",
+   "topic": "tfidf",
+   "subtopic": "TF-IDF ranking",
+   "difficulty": 2,
+   "type": "mcq",
+   "prompt": "Why do words like 'the' and 'is' end up with very low TF-IDF scores, despite high term frequency?",
+   "options": [
+    "They are short",
+    "Their IDF is close to zero because they occur in nearly every document",
+    "They are removed from TF counts",
+    "They have negative TF"
+   ],
+   "answer": 1,
+   "hint": "Check the second factor.",
+   "explanation": "High TF is multiplied by an IDF near 0, giving a near-zero product.",
+   "verification": "self-checked",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "case-clinic-1",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "How many false negatives are there?",
+   "answer": 10,
+   "tolerance": 0,
+   "hint": "Actual positives minus those caught.",
+   "explanation": "50 have the condition and 40 were flagged, so 10 were missed.",
+   "verification": "computed",
+   "caseId": "case-clinic",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "case-clinic-2",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the model's precision?",
+   "answer": 0.5,
+   "tolerance": 0.001,
+   "hint": "TP over all flagged.",
+   "explanation": "40 / 80 = 0.5.",
+   "verification": "computed",
+   "caseId": "case-clinic",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "case-clinic-3",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 2,
+   "type": "numeric",
+   "prompt": "What is the model's accuracy? Give 2 decimals.",
+   "answer": 0.95,
+   "tolerance": 0.001,
+   "hint": "TN = 1000 - 40 - 40 - 10.",
+   "explanation": "TP 40, FP 40, FN 10, TN 910. Accuracy = 950/1000 = 0.95.",
+   "verification": "computed",
+   "caseId": "case-clinic",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  },
+  {
+   "id": "case-clinic-4",
+   "topic": "classification-metrics",
+   "subtopic": "Accuracy, precision, recall, F1, confusion matrix",
+   "difficulty": 3,
+   "type": "numeric",
+   "prompt": "What is the F1 score? Give 2 decimals.",
+   "answer": 0.62,
+   "tolerance": 0.006,
+   "hint": "2TP / (2TP + FP + FN).",
+   "explanation": "$80 / (80 + 40 + 10) = 80/130 \\approx 0.615$. High accuracy hides a mediocre F1 because the condition is rare.",
+   "verification": "computed",
+   "caseId": "case-clinic",
+   "provenance": {
+    "origin": "original-supplementary",
+    "author": "Meridian content set v1 (AI-assisted authoring, answers recomputed in tests)",
+    "created": "2026-11-02",
+    "licence": "Project content, same licence as this repository",
+    "notes": "Written against the official INAIO Stage 1 syllabus bullet named in `subtopic`."
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "case-clinic",
+   "title": "Clinic Screening Audit",
+   "topic": "classification-metrics",
+   "context": "A district clinic tests a screening model on 1000 patients, of whom 50 actually have the condition. The model flags 80 patients as positive. Of the 80 flagged, 40 truly have the condition. Treat 'has the condition' as the positive class."
+  }
+ ]
+}

@@ -7,9 +7,12 @@ import { supabase } from "@/lib/supabase";
 import { mergeStates } from "@/lib/merge";
 import { LearnerStateSchema } from "@/lib/schema";
 import { levelInfo, totalXp } from "@/lib/engine/core";
+import { useBank } from "@/lib/bank";
+import { useTierStore } from "@/lib/entitlements";
+import { can } from "@/lib/plans";
 import type { LearnerState } from "@/lib/types";
 
-export type SyncStatus = "guest" | "signed-in" | "syncing" | "synced" | "error" | "offline";
+export type SyncStatus = "guest" | "signed-in" | "syncing" | "synced" | "error" | "offline" | "free";
 
 export const useSync = create<{ status: SyncStatus; email: string | null; lastSync: string | null; set: (p: Partial<{ status: SyncStatus; email: string | null; lastSync: string | null }>) => void }>((set) => ({
   status: "guest",
@@ -18,15 +21,29 @@ export const useSync = create<{ status: SyncStatus; email: string | null; lastSy
   set: (p) => set(p),
 }));
 
-/** Pull-merge-push sync for signed-in users. Guest progress stays in IndexedDB only. */
+/**
+ * Keeps plan, premium bank and cloud progress in step with the session.
+ * - On every auth change: refresh the tier from the server.
+ * - Paid tiers: load the premium question bank and pull-merge-push learner state.
+ * - Free signed-in users keep progress on this device (cloud writes are also blocked by RLS).
+ */
 export function CloudSync() {
   const hydrated = useStore((s) => s.hydrated);
   const userId = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    void useBank.getState().hydrate();
+  }, []);
+
+  useEffect(() => {
     const sb = supabase();
-    if (!sb || !hydrated) return;
+    if (!hydrated) return;
+    if (!sb) {
+      useTierStore.getState().reset();
+      return;
+    }
+    const paid = () => can(useTierStore.getState().tier, "sync");
 
     async function pullMerge(uid: string) {
       useSync.getState().set({ status: "syncing" });
@@ -34,16 +51,17 @@ export function CloudSync() {
       if (error) return useSync.getState().set({ status: "error" });
       const local = snapshot(useStore.getState());
       const parsed = data ? LearnerStateSchema.safeParse(data.state) : null;
-      const merged = parsed?.success ? mergeStates(local, parsed.data as LearnerState) : local;
+      const merged = parsed?.success ? mergeStates(local, parsed.data as unknown as LearnerState) : local;
       useStore.getState().replaceState(merged);
       await push(uid);
     }
 
     async function push(uid: string) {
+      if (!paid()) return useSync.getState().set({ status: "free" });
       const s = snapshot(useStore.getState());
       useSync.getState().set({ status: "syncing" });
       const { error } = await sb!.from("learner_state").upsert({ user_id: uid, state: s, updated_at: new Date().toISOString() });
-      if (!error && s.profile.leaderboardOptIn) {
+      if (!error && useTierStore.getState().tier === "elite" && s.profile.leaderboardOptIn) {
         const xp = totalXp(s);
         const weekAgo = Date.now() - 7 * 86400000;
         await sb!.from("public_profiles").upsert({
@@ -63,15 +81,22 @@ export function CloudSync() {
     const { data: sub } = sb.auth.onAuthStateChange((_evt, session) => {
       const uid = session?.user?.id ?? null;
       useSync.getState().set({ email: session?.user?.email ?? null, status: uid ? "signed-in" : "guest" });
-      if (uid && uid !== userId.current) {
-        userId.current = uid;
-        void pullMerge(uid);
-      }
+      // Defer work out of the auth callback (Supabase recommends not awaiting inside it).
+      setTimeout(async () => {
+        const tier = await useTierStore.getState().refresh();
+        if (!uid) return;
+        if (tier !== "free") void useBank.getState().fetchPremium();
+        if (uid !== userId.current) {
+          userId.current = uid;
+          if (can(tier, "sync")) void pullMerge(uid);
+          else useSync.getState().set({ status: "free" });
+        }
+      }, 0);
       if (!uid) userId.current = null;
     });
 
     const unsub = useStore.subscribe((s, prev) => {
-      if (!userId.current || s.updatedAt === prev.updatedAt) return;
+      if (!userId.current || s.updatedAt === prev.updatedAt || !paid()) return;
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => {
         if (!navigator.onLine) return useSync.getState().set({ status: "offline" });

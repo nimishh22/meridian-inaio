@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mockXp, grade, levelInfo, parseNumeric, questionXp, schedule, streakInfo, xpForLevel, topicMastery, tierOf } from "@/lib/engine/core";
 import { buildMock, generateMissions, missionProgress, planStudy, targetedSet, weaknessModel, ACHIEVEMENTS, topoOrder } from "@/lib/engine/analysis";
-import { QUESTION_BY_ID } from "@/content/questions";
+import { CASES, QUESTIONS, QUESTION_BY_ID } from "@/content/questions";
 import { freshState } from "@/lib/store";
 import { addDays, dayKey } from "@/lib/engine/util";
 import { LearnerStateSchema } from "@/lib/schema";
@@ -135,7 +135,7 @@ describe("missions", () => {
 
 describe("mock exam", () => {
   it("builds a full paper with standalone and case sections, no duplicates", () => {
-    const p = buildMock("full", 42, new Set());
+    const p = buildMock("full", 42, new Set(), QUESTIONS, CASES);
     expect(p.durationMin).toBe(120);
     expect(p.sections[0].items).toHaveLength(16);
     expect(p.sections.length).toBe(4);
@@ -151,10 +151,10 @@ describe("targeted practice", () => {
     ["bayes-01", "bayes-02", "bayes-03"].forEach((q) => s.attempts.push(att(q, false, now, "mock")));
     ["pat-01", "pat-02"].forEach((q) => s.attempts.push(att(q, true, now, "mock")));
     s.mocks.push({} as never);
-    const w = weaknessModel(s);
+    const w = weaknessModel(s, QUESTIONS);
     expect(w[0].topicId).toBe("bayes");
     expect(w[0].parts.reduce((a, p) => a + p.weight, 0)).toBeCloseTo(1);
-    const set = targetedSet(s, 12, 7);
+    const set = targetedSet(s, QUESTIONS, 12, 7);
     expect(set.length).toBeGreaterThan(0);
     expect(set[0].topic).toBe("bayes");
   });

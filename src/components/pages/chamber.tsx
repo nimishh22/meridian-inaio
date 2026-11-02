@@ -1,10 +1,15 @@
 "use client";
 
+import { casesFor, freeQuestions, getQuestion, remember } from "@/lib/bank";
+import { useTier } from "@/lib/entitlements";
+import { FREE_LIMITS } from "@/lib/plans";
+import { buildMock } from "@/lib/engine/analysis";
+import { UpgradeCard } from "../billing/upgrade";
+import { DebriefPanel } from "../billing/debrief";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { QUESTION_BY_ID } from "@/content/questions";
 import { REFERENCES } from "@/content/references";
 import { EXAM_FACTS, TOPIC_BY_ID } from "@/content/syllabus";
 import { useStore } from "@/lib/store";
@@ -32,9 +37,39 @@ function Hub() {
   const paper = REFERENCES.find((r) => r.id === "ref-2026-stage1")!;
   const [ext, setExt] = useState({ score: "", max: "", note: "" });
 
-  const begin = (kind: "full" | "short") => {
-    start(kind);
-    router.push("/chamber/live");
+  const tier = useTier();
+  const paid = tier !== "free";
+  const freeUsed = s.mocks.length >= FREE_LIMITS.shortMocksTotal;
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  const begin = async (kind: "full" | "short") => {
+    setErr(null);
+    if (!paid) {
+      // The one free short paper is built on-device from the free bank.
+      if (kind === "full" || freeUsed) return;
+      // eslint-disable-next-line react-hooks/purity -- runs in a click handler, not during render
+      start(buildMock("short", (Date.now() & 0x7fffffff) >>> 0, new Set(), freeQuestions(), casesFor("free")));
+      router.push("/chamber/live");
+      return;
+    }
+    setBusy(true);
+    try {
+      const used = s.mocks.flatMap((m) => m.paper.sections.flatMap((x) => x.items.map((i) => i.qid)));
+      const r = await fetch("/api/mock", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, used }) });
+      if (!r.ok) {
+        setErr(r.status === 401 ? "Your session expired. Sign in again to load paid papers." : r.status === 403 ? "Your current plan does not include this paper." : "Could not build a paper right now. Check your connection and try again.");
+        return;
+      }
+      const d = await r.json();
+      remember(d.questions, d.cases);
+      start(d.paper);
+      router.push("/chamber/live");
+    } catch {
+      setErr("You appear to be offline. Paid papers are assembled on the server; try again when connected.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -43,6 +78,11 @@ function Hub() {
         Timed papers under exam conditions: one clock, free navigation, flags, autosave, and automatic submission when time runs out.
       </PageHead>
 
+      {err && (
+        <p role="alert" className="mb-6 border-l-2 border-rust pl-3 text-[14px] text-rust">
+          {err}
+        </p>
+      )}
       {s.activeMock && (
         <Panel className="mb-8 flex flex-wrap items-center gap-4 border-amber p-5">
           <Glyph name="timer" size={20} className="text-amber" />
@@ -66,9 +106,15 @@ function Hub() {
             <p className="mt-3 text-[15px] text-ink-2">{p.body}</p>
             <p className="t-label mt-4">{p.pts}</p>
             <div className="mt-auto pt-8">
-              <button className="btn btn-primary" onClick={() => begin(p.kind)} disabled={!!s.activeMock} data-testid={`start-${p.kind}`}>
-                Enter the Chamber
-              </button>
+              {!paid && (p.kind === "full" || freeUsed) ? (
+                <UpgradeCard feature="mock-unlimited" compact title={p.kind === "full" ? "Full papers are part of Navigator" : "Your free short paper is used"}>
+                  Unlimited full and short mocks with complete reports.
+                </UpgradeCard>
+              ) : (
+                <button className="btn btn-primary min-h-[44px]" onClick={() => begin(p.kind)} disabled={!!s.activeMock || busy} data-testid={`start-${p.kind}`}>
+                  {busy ? "Assembling paper…" : !paid ? "Sit your free paper" : "Enter the Chamber"}
+                </button>
+              )}
             </div>
           </Panel>
         ))}
@@ -241,7 +287,7 @@ function Live() {
 
   const idx = order.findIndex((o) => o.qid === am.current);
   const cur = order[idx];
-  const q = QUESTION_BY_ID[cur.qid];
+  const q = getQuestion(cur.qid)!;
   const a = am.answers[cur.qid];
   const answered = order.filter((o) => am.answers[o.qid]?.response != null).length;
   const flagged = order.filter((o) => am.answers[o.qid]?.flagged).length;
@@ -398,12 +444,14 @@ function Report() {
 }
 
 function ReportBody({ m, firstMock }: { m: MockResult; firstMock: boolean }) {
-  const items = m.paper.sections.flatMap((s) => s.items);
+  const paid = useTier() !== "free";
+  // Items whose content is not on this device (e.g. after a plan change on a new device) are omitted.
+  const items = m.paper.sections.flatMap((s) => s.items).filter((it) => getQuestion(it.qid));
   const pct = Math.round((m.score / m.max) * 100);
   const byTopic: Record<string, { c: number; n: number }> = {};
   const byDiff: Record<number, { c: number; n: number }> = {};
   items.forEach((it) => {
-    const q = QUESTION_BY_ID[it.qid];
+    const q = getQuestion(it.qid)!;
     (byTopic[q.topic] ??= { c: 0, n: 0 }).n++;
     (byDiff[q.difficulty] ??= { c: 0, n: 0 }).n++;
     if (m.correct[it.qid]) {
@@ -421,7 +469,12 @@ function ReportBody({ m, firstMock }: { m: MockResult; firstMock: boolean }) {
         Scored {m.score} of {m.max} practice points in {Math.floor(m.usedSec / 60)} min {m.usedSec % 60}s. {unanswered} left unanswered.
       </PageHead>
 
-      {firstMock && (
+      {firstMock && !paid && (
+        <UpgradeCard feature="targeted" title="Turn this paper into a repair plan" className="mb-8">
+          Targeted Practice reads this paper and builds drills around your weakest stations. It is part of Navigator, together with unlimited mocks.
+        </UpgradeCard>
+      )}
+      {firstMock && paid && (
         <Panel className="mb-8 flex flex-wrap items-center gap-4 border-amber p-5">
           <Glyph name="signal" size={20} className="text-amber" />
           <p className="flex-1 text-[15px]">Targeted Practice is now online. It reads this paper and builds drills around your weakest stations.</p>
@@ -483,11 +536,13 @@ function ReportBody({ m, firstMock }: { m: MockResult; firstMock: boolean }) {
         </div>
       </div>
 
+      <DebriefPanel mock={m} byTopic={byTopic} byDiff={byDiff} unanswered={unanswered} />
+
       <Panel className="mt-8 p-5 md:p-6">
         <Label>Question review</Label>
         <ol className="mt-3 divide-y divide-line">
           {items.map((it, k) => {
-            const q = QUESTION_BY_ID[it.qid];
+            const q = getQuestion(it.qid)!;
             const a = m.answers[it.qid];
             const ok = m.correct[it.qid];
             return (

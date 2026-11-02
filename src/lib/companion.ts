@@ -1,5 +1,5 @@
+import { getQuestion } from "@/lib/bank";
 import { LESSONS, LESSON_BY_TOPIC } from "@/content/lessons";
-import { QUESTION_BY_ID } from "@/content/questions";
 import { TOPIC_BY_ID, TOPICS } from "@/content/syllabus";
 import type { Block } from "@/content/types";
 
@@ -57,7 +57,7 @@ export function grounding(ctx: CompanionContext, query: string) {
 
 /** Offline answer: retrieval over the lesson library plus the question's own hint/explanation. */
 export function localAnswer(ctx: CompanionContext, query: string): CompanionReply {
-  const q = ctx.questionId ? QUESTION_BY_ID[ctx.questionId] : undefined;
+  const q = ctx.questionId ? getQuestion(ctx.questionId) : undefined;
   const parts: string[] = [];
   const refs: CompanionReply["refs"] = [];
   const lower = query.toLowerCase();

@@ -9,6 +9,13 @@ import type { z } from "zod";
 import { AuthFormSchema } from "@/lib/schema";
 import { cloudEnabled, supabase } from "@/lib/supabase";
 import { useStore } from "@/lib/store";
+import { useTierStore } from "@/lib/entitlements";
+
+/** Only same-site relative paths are honoured as post-login destinations. */
+function safeNext() {
+  const n = new URLSearchParams(window.location.search).get("next") ?? "/";
+  return n.startsWith("/") && !n.startsWith("//") ? n : "/";
+}
 import { Empty, Label, PageHead, Panel } from "../ui";
 
 export function AuthView() {
@@ -44,7 +51,8 @@ export function AuthView() {
       if (error) return setMsg({ tone: "err", text: error.message });
     }
     update({ onboarded: true });
-    router.push("/");
+    await useTierStore.getState().refresh();
+    router.push(safeNext());
   };
 
   const magic = async () => {

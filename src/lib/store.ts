@@ -1,9 +1,9 @@
 "use client";
 
+import { getQuestion } from "./bank";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { del, get, set } from "idb-keyval";
-import { QUESTION_BY_ID } from "@/content/questions";
 import { TOPIC_BY_ID } from "@/content/syllabus";
 import { EXAM_FACTS } from "@/content/syllabus";
 import type {
@@ -14,6 +14,7 @@ import type {
   FocusSession,
   LearnerState,
   Mission,
+  MockPaper,
   MockResult,
   Note,
   PracticeMode,
@@ -22,7 +23,7 @@ import type {
   XpKind,
 } from "./types";
 import { activeDays, grade, levelInfo, mockXp, questionXp, schedule, streakInfo, totalXp, XP_RULES } from "./engine/core";
-import { ACHIEVEMENTS, buildMock, generateMissions, missionProgress, planStudy, topicSnapshot } from "./engine/analysis";
+import { ACHIEVEMENTS, generateMissions, missionProgress, planStudy, topicSnapshot } from "./engine/analysis";
 import { dayKey, uid } from "./engine/util";
 import { LearnerStateSchema } from "./schema";
 
@@ -131,7 +132,8 @@ interface Actions {
   answer: (qid: string, response: number | number[] | null, ms: number, mode: PracticeMode, usedHint?: boolean) => { correct: boolean; xp: number };
   toggleBookmark: (kind: "questions" | "lessons", id: string) => void;
   // mock
-  startMock: (kind: "full" | "short") => void;
+  /** Starts a paper built by the caller (free short mock on-device, paid papers by /api/mock). */
+  startMock: (paper: MockPaper) => void;
   mockAnswer: (qid: string, response: number | number[] | null) => void;
   mockFlag: (qid: string) => void;
   mockGoto: (qid: string, msSpentOnPrev: number) => void;
@@ -208,7 +210,7 @@ export const useStore = create<Store>()(
       }
 
       function record(qid: string, response: number | number[] | null, ms: number, mode: PracticeMode, usedHint?: boolean) {
-        const q = QUESTION_BY_ID[qid];
+        const q = getQuestion(qid)!;
         const correct = grade(q, response);
         const s = getS();
         const xp = mode === "mock" ? null : questionXp(s, q, correct);
@@ -259,9 +261,7 @@ export const useStore = create<Store>()(
             return { bookmarks: { ...s.bookmarks, [kind]: list.includes(id) ? list.filter((x) => x !== id) : [...list, id] }, ...touch() };
           }),
 
-        startMock: (kind) => {
-          const used = new Set(getS().mocks.flatMap((m) => m.paper.sections.flatMap((x) => x.items.map((i) => i.qid))));
-          const paper = buildMock(kind, Date.now() & 0xffffffff, used);
+        startMock: (paper) => {
           const first = paper.sections[0].items[0].qid;
           const active: ActiveMock = { paper, startedAt: new Date().toISOString(), answers: {}, current: first };
           setS({ activeMock: active, ...touch() });
@@ -307,7 +307,8 @@ export const useStore = create<Store>()(
             sec.items.forEach((it) => {
               max += it.points;
               const a = am.answers[it.qid];
-              const ok = grade(QUESTION_BY_ID[it.qid], a?.response ?? null);
+              const qq = getQuestion(it.qid);
+              const ok = qq ? grade(qq, a?.response ?? null) : false;
               correct[it.qid] = ok;
               if (ok) score += it.points;
             }),
@@ -334,7 +335,7 @@ export const useStore = create<Store>()(
             sec.items.forEach((it) => {
               const a = am.answers[it.qid];
               if (a?.response == null) return;
-              const q = QUESTION_BY_ID[it.qid];
+              const q = getQuestion(it.qid)!;
               atts.push({ id: uid("att"), qid: it.qid, topic: q.topic, at: now.toISOString(), correct: correct[it.qid], ms: a.ms, mode: "mock", response: a.response });
               srs = { ...srs, [it.qid]: schedule(srs[it.qid], correct[it.qid], a.ms, now) };
             }),

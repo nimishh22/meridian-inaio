@@ -1,9 +1,13 @@
 "use client";
 
+import { bankFor, getQuestion, standaloneFor, useBankVersion } from "@/lib/bank";
+import { useTier } from "@/lib/entitlements";
+import { FREE_LIMITS } from "@/lib/plans";
+import { dayKey } from "@/lib/engine/util";
+import { UpgradeCard } from "../billing/upgrade";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { QUESTIONS, QUESTION_BY_ID, questionsFor } from "@/content/questions";
 import { SECTORS, TOPICS, TOPIC_BY_ID } from "@/content/syllabus";
 import type { Question } from "@/content/types";
 import { useStore } from "@/lib/store";
@@ -44,21 +48,34 @@ function Inner() {
     return Object.entries(last).filter(([, ok]) => !ok).map(([id]) => id);
   }, [s.attempts]);
 
-  const pool = useMemo(() => {
-    let p: Question[];
-    if (mode === "topic") p = questionsFor(topic);
-    else if (mode === "wrong") p = wrongIds.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
-    else if (mode === "bookmarks") p = s.bookmarks.questions.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
-    else if (mode === "targeted") p = unlocked ? targetedSet(s, 40, 1) : [];
-    else p = QUESTIONS.filter((q) => !q.caseId);
-    return diff ? p.filter((q) => q.difficulty === diff) : p;
-  }, [mode, topic, diff, wrongIds, s, unlocked]);
+  const tier = useTier();
+  const bankVersion = useBankVersion();
+  const paid = tier !== "free";
+  const modeLocked = !paid && mode !== "topic";
+  const today = dayKey();
+  const usedToday = s.attempts.filter((a) => a.mode === "topic" && dayKey(a.at) === today).length;
+  const freeLeft = Math.max(0, FREE_LIMITS.drillPerDay - usedToday);
+  const capped = !paid && freeLeft === 0;
 
+  const pool = useMemo(() => {
+    const bank = bankFor(tier);
+    const known = (ids: string[]) => ids.map((id) => getQuestion(id)).filter((q): q is Question => !!q && !q.caseId);
+    let p: Question[];
+    if (mode === "topic") p = standaloneFor(tier, topic);
+    else if (mode === "wrong") p = known(wrongIds);
+    else if (mode === "bookmarks") p = known(s.bookmarks.questions);
+    else if (mode === "targeted") p = unlocked ? targetedSet(s, bank, 40, 1) : [];
+    else p = bank.filter((q) => !q.caseId);
+    return diff ? p.filter((q) => q.difficulty === diff) : p;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, topic, diff, wrongIds, s, unlocked, tier, bankVersion]);
+
+  const size = paid ? count : Math.min(count, freeLeft);
   const start = () => {
     const r = rng(Date.now());
-    let list = mode === "targeted" ? targetedSet(s, count, Date.now()) : shuffle(pool, r);
+    let list = mode === "targeted" ? targetedSet(s, bankFor(tier), size, Date.now()) : shuffle(pool, r);
     if (diff && mode === "targeted") list = list.filter((q) => q.difficulty === diff);
-    setSession(list.slice(0, count));
+    setSession(list.slice(0, size));
   };
 
   if (session && session.length) {
@@ -68,7 +85,7 @@ function Inner() {
         questions={session}
         mode={sessionMode}
         title={mode === "topic" ? `Drill ${TOPIC_BY_ID[topic].code}` : mode === "targeted" ? "Targeted practice" : mode === "wrong" ? "Wrong-answer repair" : mode === "bookmarks" ? "Bookmarked set" : "Mixed survey"}
-        timeLimitSec={timed ? session.length * 75 : undefined}
+        timeLimitSec={timed && paid ? session.length * 75 : undefined}
         onExit={() => {
           setSession(null);
           router.replace("/drill");
@@ -77,12 +94,12 @@ function Inner() {
     );
   }
 
-  const MODES: { id: Mode; label: string; note: string; locked?: boolean }[] = [
-    { id: "topic", label: "By station", note: "One topic at a time" },
-    { id: "mixed", label: "Mixed", note: "Interleaved across the syllabus" },
-    { id: "wrong", label: "Wrong answers", note: `${wrongIds.length} to repair` },
-    { id: "bookmarks", label: "Bookmarked", note: `${s.bookmarks.questions.length} saved` },
-    { id: "targeted", label: "Targeted", note: unlocked ? "Built from your weak spots" : "Unlocks after first mock", locked: !unlocked },
+  const MODES: { id: Mode; label: string; note: string; locked?: boolean; pro?: boolean }[] = [
+    { id: "topic", label: "By station", note: paid ? "One topic at a time" : `${freeLeft} of ${FREE_LIMITS.drillPerDay} free today` },
+    { id: "mixed", label: "Mixed", note: "Interleaved across the syllabus", pro: !paid },
+    { id: "wrong", label: "Wrong answers", note: `${wrongIds.length} to repair`, pro: !paid },
+    { id: "bookmarks", label: "Bookmarked", note: `${s.bookmarks.questions.length} saved`, pro: !paid },
+    { id: "targeted", label: "Targeted", note: !paid ? "Built from your weak spots" : unlocked ? "Built from your weak spots" : "Unlocks after first mock", locked: paid && !unlocked, pro: !paid },
   ];
 
   return (
@@ -103,6 +120,7 @@ function Inner() {
                   <span className="t-label">{m.note}</span>
                 </span>
                 {m.locked && <Glyph name="lock" size={14} className="ml-auto text-ink-3" />}
+                {m.pro && <span className="t-label ml-auto !text-amber">Pro</span>}
               </button>
             ))}
           </div>
@@ -151,22 +169,34 @@ function Inner() {
                 <button className="chip" data-active={!timed} onClick={() => setTimed(false)}>
                   Untimed
                 </button>
-                <button className="chip" data-active={timed} onClick={() => setTimed(true)}>
-                  75s each
+                <button className="chip" data-active={timed} onClick={() => paid && setTimed(true)} disabled={!paid} title={paid ? undefined : "Timer is part of Pro"}>
+                  75s each {!paid && <span className="!text-amber">Pro</span>}
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
-            <button className="btn btn-primary" onClick={start} disabled={!pool.length} data-testid="start-drill">
-              Start {Math.min(count, pool.length)} questions
-            </button>
-            <span className="t-label">{pool.length} available</span>
-          </div>
+          {modeLocked ? (
+            <UpgradeCard feature="drill-modes" title="Unlock every drill mode" className="mt-8">
+              Mixed, wrong-answer, bookmarked and Targeted drills, unlimited questions and the timer are part of Navigator. By-station drills stay free.
+            </UpgradeCard>
+          ) : capped ? (
+            <UpgradeCard feature="drill-unlimited" title="Today's 25 free questions are done" className="mt-8">
+              Free drills reset at midnight. Navigator removes the daily limit. Recall reviews and lesson checks stay free and unlimited.
+            </UpgradeCard>
+          ) : (
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
+              <button className="btn btn-primary min-h-[44px]" onClick={start} disabled={!pool.length} data-testid="start-drill">
+                Start {Math.min(size, pool.length)} questions
+              </button>
+              <span className="t-label">
+                {pool.length} available{!paid ? ` · ${freeLeft} free left today` : ""}
+              </span>
+            </div>
+          )}
         </Panel>
 
-        <div className="space-y-8">{mode === "targeted" && unlocked ? <TargetingReport /> : <History />}</div>
+        <div className="space-y-8">{mode === "targeted" && unlocked && paid ? <TargetingReport /> : <History />}</div>
       </div>
     </div>
   );
@@ -175,7 +205,8 @@ function Inner() {
 /** Transparent explanation of the Targeted Practice algorithm, computed live. */
 function TargetingReport() {
   const s = useStore();
-  const w = weaknessModel(s).slice(0, 5);
+  const tier = useTier();
+  const w = weaknessModel(s, bankFor(tier)).slice(0, 5);
   const bd = breakdowns(s);
   const ti = timeInsight(s.mocks);
   return (
@@ -240,7 +271,7 @@ function History() {
       </div>
       <ul className="mt-3 divide-y divide-line">
         {recent.map((a) => {
-          const q = QUESTION_BY_ID[a.qid];
+          const q = getQuestion(a.qid);
           return (
             <li key={a.id} className="grid grid-cols-[14px_56px_1fr_48px] items-center gap-3 py-2.5 text-[13.5px]">
               <span className={cx("h-2 w-2", a.correct ? "bg-teal" : "bg-rust")} aria-label={a.correct ? "correct" : "incorrect"} />

@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { QUESTIONS } from "@/content/questions";
+import type { Question } from "@/content/types";
 import { REFERENCES } from "@/content/references";
 import { TOPIC_BY_ID } from "@/content/syllabus";
 import { Label, PageHead, Panel } from "../ui";
 
 /** Internal provenance view for content maintenance. Not part of the normal question-solving UI. */
-export function AuditView() {
+/** Data comes from the (admin-gated) server page, so the full bank never ships in a client chunk. */
+export function AuditView({ questions: QUESTIONS }: { questions: Question[] }) {
   const [q, setQ] = useState("");
   const rows = QUESTIONS.filter((x) => !q || (x.id + x.topic + x.subtopic + x.provenance.origin + x.verification).toLowerCase().includes(q.toLowerCase()));
   const byOrigin = QUESTIONS.reduce<Record<string, number>>((a, x) => ((a[x.provenance.origin] = (a[x.provenance.origin] ?? 0) + 1), a), {});

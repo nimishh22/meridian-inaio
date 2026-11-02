@@ -1,12 +1,12 @@
 import { LESSON_BY_TOPIC } from "@/content/lessons";
-import { CASES, QUESTION_BY_ID, QUESTIONS, questionsFor } from "@/content/questions";
+import { getQuestion } from "../bank";
 import { TOPIC_BY_ID, TOPICS } from "@/content/syllabus";
-import type { Question } from "@/content/types";
+import type { CaseStudy, Question } from "@/content/types";
 import type { LearnerState, Mission, MockPaper, MockResult } from "../types";
 import { dueCards, streakInfo, activeDays, tierOf, topicMastery, levelInfo, totalXp } from "./core";
 import { addDays, clamp, dayKey, daysBetween, hash, rng, shuffle } from "./util";
 
-export const difficultyOf = (qid: string) => (QUESTION_BY_ID[qid]?.difficulty ?? 2) as 1 | 2 | 3;
+export const difficultyOf = (qid: string) => (getQuestion(qid)?.difficulty ?? 2) as 1 | 2 | 3;
 
 /* ============================== per-topic snapshot ============================== */
 
@@ -34,7 +34,8 @@ export interface Weakness {
  * Transparent weakness score per topic, in [0, 1]. Higher means more urgent. Every factor and
  * its weight is returned so the UI can show exactly why a topic was chosen.
  */
-export function weaknessModel(s: LearnerState): Weakness[] {
+/** `pool` is the question bank available to this learner (used for the coverage signal). */
+export function weaknessModel(s: LearnerState, pool: Question[] = []): Weakness[] {
   const mockAttempts = s.attempts.filter((a) => a.mode === "mock");
   const all = s.attempts;
   const medianMs = median(all.filter((a) => a.correct).map((a) => a.ms)) || 60_000;
@@ -49,7 +50,7 @@ export function weaknessModel(s: LearnerState): Weakness[] {
     const repeatRate = clamp(wrongTwice / distinct);
     const topicMs = median(mine.map((a) => a.ms));
     const slowness = topicMs ? clamp(topicMs / medianMs - 1, 0, 1) : 0;
-    const coverage = clamp(distinct / Math.max(1, questionsFor(t.id).length));
+    const coverage = clamp(distinct / Math.max(1, pool.filter((q) => q.topic === t.id && !q.caseId).length));
     const parts = [
       { label: "Mock exam misses", value: mockAcc === null ? 0.5 : 1 - mockAcc, weight: 0.4 },
       { label: "Recent practice misses", value: recentAcc === null ? 0.5 : 1 - recentAcc, weight: 0.25 },
@@ -88,7 +89,7 @@ export function breakdowns(s: LearnerState) {
   };
   return {
     difficulty: by((a) => String(difficultyOf(a.qid))),
-    type: by((a) => QUESTION_BY_ID[a.qid]?.type ?? "mcq"),
+    type: by((a) => getQuestion(a.qid)?.type ?? "mcq"),
     sector: by((a) => TOPIC_BY_ID[a.topic]?.sector ?? "foundations"),
   };
 }
@@ -107,8 +108,8 @@ export function timeInsight(mocks: MockResult[]) {
 export const targetedUnlocked = (s: LearnerState) => s.mocks.length > 0;
 
 /** Build a targeted set from the top weaknesses: wrong-before items first, then unseen, matched to the weak difficulty band. */
-export function targetedSet(s: LearnerState, size = 12, seed = Date.now()): Question[] {
-  const w = weaknessModel(s).filter((x) => x.evidence > 0 || s.mocks.length > 0).slice(0, 3);
+export function targetedSet(s: LearnerState, bank: Question[], size = 12, seed = Date.now()): Question[] {
+  const w = weaknessModel(s, bank).filter((x) => x.evidence > 0 || s.mocks.length > 0).slice(0, 3);
   const r = rng(seed);
   const bd = breakdowns(s).difficulty;
   const weakDiff = (["1", "2", "3"] as const)
@@ -117,7 +118,7 @@ export function targetedSet(s: LearnerState, size = 12, seed = Date.now()): Ques
   const picks: Question[] = [];
   const quota = [5, 4, 3];
   w.forEach((wk, i) => {
-    const pool = questionsFor(wk.topicId);
+    const pool = bank.filter((q) => q.topic === wk.topicId && !q.caseId);
     const wrongIds = new Set(s.attempts.filter((a) => a.topic === wk.topicId && !a.correct).map((a) => a.qid));
     const seen = new Set(s.attempts.map((a) => a.qid));
     const ranked = shuffle(pool, r).sort((a, b) => {
@@ -273,11 +274,9 @@ function recoveredCount(s: LearnerState) {
 
 export const UNLOCKS = [
   { id: "visor-slit", kind: "avatar", label: "Slit visor", level: 2 },
-  { id: "challenge-speed", kind: "mode", label: "Speed rounds", level: 2 },
   { id: "frame-hex", kind: "avatar", label: "Hex frame", level: 3 },
   { id: "overlay-retention", kind: "map", label: "Retention overlay on the Field", level: 4 },
   { id: "hue-amber", kind: "avatar", label: "Amber insignia", level: 5 },
-  { id: "challenge-gauntlet", kind: "mode", label: "The Gauntlet (hard mixed)", level: 6 },
   { id: "visor-array", kind: "avatar", label: "Array visor", level: 8 },
   { id: "frame-spire", kind: "avatar", label: "Spire frame", level: 10 },
   { id: "mark-orbit", kind: "avatar", label: "Orbit mark", level: 12 },
@@ -297,9 +296,9 @@ export const isUnlocked = (s: LearnerState, id: string) => {
  * (Section A) followed by case-study sets (Section B). Point values here are practice weights
  * (A: 3 points; B: 1 to 3 by difficulty) and are not official marking.
  */
-export function buildMock(kind: "full" | "short", seed: number, used: Set<string>): MockPaper {
+export function buildMock(kind: "full" | "short", seed: number, used: Set<string>, bank: Question[], allCases: CaseStudy[]): MockPaper {
   const r = rng(seed);
-  const standalone = QUESTIONS.filter((q) => !q.caseId && q.difficulty >= 2);
+  const standalone = bank.filter((q) => !q.caseId && q.difficulty >= 2);
   const fresh = standalone.filter((q) => !used.has(q.id));
   const pool = fresh.length >= 20 ? fresh : standalone;
   const nA = kind === "full" ? 16 : 8;
@@ -318,7 +317,7 @@ export function buildMock(kind: "full" | "short", seed: number, used: Set<string
   });
   const A = pick.slice(0, nA);
   const caseCount = kind === "full" ? 3 : 1;
-  const cases = shuffle(CASES, r).slice(0, caseCount);
+  const cases = shuffle(allCases, r).slice(0, caseCount);
   return {
     id: `mock_${seed.toString(36)}`,
     kind,
@@ -330,7 +329,7 @@ export function buildMock(kind: "full" | "short", seed: number, used: Set<string
         id: `B${i + 1}`,
         title: `Section B${i + 1}: ${c.title}`,
         caseId: c.id,
-        items: QUESTIONS.filter((q) => q.caseId === c.id).map((q) => ({ qid: q.id, points: q.difficulty })),
+        items: bank.filter((q) => q.caseId === c.id).map((q) => ({ qid: q.id, points: q.difficulty })),
       })),
     ],
   };

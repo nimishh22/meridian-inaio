@@ -364,6 +364,8 @@ html.has-cursor select {
 /* ---------------------------------------- misc ---------------------------------------- */
 
 .scroll-x {
+  /* relative: absolutely positioned descendants (e.g. sr-only labels) must not escape the scroller */
+  position: relative;
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line-2) transparent;

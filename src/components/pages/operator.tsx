@@ -9,9 +9,11 @@ import { LearnerStateSchema, ProfileSchema } from "@/lib/schema";
 import { cloudEnabled, supabase } from "@/lib/supabase";
 import type { AvatarConfig, LearnerState } from "@/lib/types";
 import { AVATAR_PARTS, Avatar } from "../avatar";
+import { PlanPanel } from "../billing/plan-panel";
 import { Hydrated } from "../gate";
 import { Glyph, Insignia } from "../glyphs";
 import { useSync } from "../shell/sync";
+import { useTierStore } from "@/lib/entitlements";
 import { cx, Label, Meter, PageHead, Panel } from "../ui";
 
 export function OperatorView() {
@@ -82,6 +84,7 @@ function Inner() {
       <section className="mt-12 grid gap-6 lg:grid-cols-2">
         <Settings />
         <div className="space-y-6">
+          <PlanPanel />
           <Account />
           <DataPanel />
         </div>
@@ -245,13 +248,19 @@ function Account() {
             {status}
             {lastSync ? ` · last sync ${new Date(lastSync).toLocaleTimeString("en-IN")}` : ""}
           </p>
-          <button className="btn btn-sm" onClick={() => supabase()?.auth.signOut()}>
+          <button
+            className="btn btn-sm min-h-[44px]"
+            onClick={async () => {
+              await supabase()?.auth.signOut();
+              useTierStore.getState().reset();
+            }}
+          >
             Sign out
           </button>
         </div>
       ) : (
         <div className="mt-3 space-y-3">
-          <p className="text-[14px] text-ink-3">Guest mode. Sign in to sync across devices. Your current progress will be merged into the account, not replaced.</p>
+          <p className="text-[14px] text-ink-3">Guest mode. Sign in to buy a plan and, on Navigator or Architect, sync across devices. Your progress on this device is merged into the account, never replaced.</p>
           <Link href="/auth" className="btn btn-sm btn-primary">
             Sign in or create account
           </Link>

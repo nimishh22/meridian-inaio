@@ -18,5 +18,5 @@ export async function getEntitlement(user: Pick<User, "id">) {
   const sb = serviceClient();
   if (!sb) return null;
   const { data } = await sb.from("entitlements").select("*").eq("user_id", user.id).maybeSingle();
-  return data as (EntitlementRow & { razorpay_subscription_id: string | null; razorpay_payment_id: string | null; updated_at: string }) | null;
+  return data as (EntitlementRow & { razorpay_subscription_id: string | null; razorpay_payment_id: string | null; cancel_at_period_end: boolean; updated_at: string }) | null;
 }

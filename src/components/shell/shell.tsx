@@ -11,6 +11,7 @@ import { Cursor, SmoothScroll, ThemeSync, useReducedMotion } from "./effects";
 import { Celebrations } from "./celebrations";
 import { CommandIndex, CompanionDrawer, useCompanion } from "./overlays";
 import { CloudSync } from "./sync";
+import { Toaster } from "./toaster";
 
 /** Routes that render without the app chrome (focus mode and the live exam want zero distraction). */
 const BARE = ["/focus/session", "/chamber/live"];
@@ -54,6 +55,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <Celebrations />
       <CommandIndex open={cmd} onClose={() => setCmd(false)} />
       <CompanionDrawer />
+      <Toaster />
     </MotionConfig>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { useCan } from "@/lib/entitlements";
+import { getCase, getQuestion } from "@/lib/bank";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Question } from "@/content/types";
 import { TOPIC_BY_ID } from "@/content/syllabus";
-import { CASE_BY_ID } from "@/content/questions";
 import { parseNumeric } from "@/lib/engine/core";
 import { useStore } from "@/lib/store";
 import type { PracticeMode } from "@/lib/types";
@@ -120,7 +122,7 @@ function DrawnMark({ kind }: { kind: "check" | "cross" }) {
 
 export function QuestionPrompt({ q, index, total }: { q: Question; index?: number; total?: number }) {
   const t = TOPIC_BY_ID[q.topic];
-  const cs = q.caseId ? CASE_BY_ID[q.caseId] : null;
+  const cs = q.caseId ? getCase(q.caseId) : null;
   const code = q.prompt.includes("\n") && /=|for |if |while /.test(q.prompt);
   return (
     <div>
@@ -164,6 +166,7 @@ export function PracticeCard({ q, mode, index, total, onDone, onNext, nextLabel 
   const toggleBookmark = useStore((s) => s.toggleBookmark);
   const bookmarked = useStore((s) => s.bookmarks.questions.includes(q.id));
   const saveNote = useStore((s) => s.saveNote);
+  const canArchive = useCan("archive");
   const showCompanion = useCompanion((s) => s.show);
   const [value, setValue] = useState<Response>(null);
   const [text, setText] = useState("");
@@ -260,16 +263,22 @@ export function PracticeCard({ q, mode, index, total, onDone, onNext, nextLabel 
               <Tex>{q.explanation}</Tex>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button
-                className="chip"
-                disabled={saved}
-                onClick={() => {
-                  saveNote({ kind: "note", title: `Insight: ${TOPIC_BY_ID[q.topic].title}`, body: `${q.prompt}\n\n${q.explanation}`, topicId: q.topic });
-                  setSaved(true);
-                }}
-              >
-                {saved ? "Saved to Archive" : "Save insight to Archive"}
-              </button>
+              {canArchive ? (
+                <button
+                  className="chip min-h-[36px]"
+                  disabled={saved}
+                  onClick={() => {
+                    saveNote({ kind: "note", title: `Insight: ${TOPIC_BY_ID[q.topic].title}`, body: `${q.prompt}\n\n${q.explanation}`, topicId: q.topic });
+                    setSaved(true);
+                  }}
+                >
+                  {saved ? "Saved to Archive" : "Save insight to Archive"}
+                </button>
+              ) : (
+                <Link href="/pricing?plan=pro" className="chip min-h-[36px]">
+                  Save insight <span className="!text-amber">Pro</span>
+                </Link>
+              )}
               {!result.correct && (
                 <button className="chip" onClick={() => showCompanion({ questionId: q.id, topicId: q.topic, wrongResponse: JSON.stringify(value) }, "Why was my answer wrong?")}>
                   Explain my mistake
