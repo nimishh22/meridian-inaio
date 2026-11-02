@@ -175,3 +175,14 @@ create policy "public_profiles: elite owner can update" on public.public_profile
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id and public.tier_of(auth.uid()) = 'elite');
 revoke select on public.leaderboard from authenticated;
+
+-- ===================== supabase/migrations/20261105000000_service_role_grants.sql =====================
+-- Newer Supabase projects do not grant table privileges to service_role by default.
+-- The server (service role key) reads/writes these tables for quotas, plans, webhooks and the leaderboard.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.learner_state   to service_role;
+grant select, insert, update, delete on public.public_profiles to service_role;
+grant select, insert, update, delete on public.ai_usage        to service_role;
+grant select, insert, update, delete on public.entitlements    to service_role;
+grant select, insert, update, delete on public.billing_events  to service_role;
+grant select on public.leaderboard to service_role;
