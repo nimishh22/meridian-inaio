@@ -12,7 +12,7 @@ export default function Terms() {
   return (
     <Legal title="Terms of Service" updated="3 November 2026">
       <p>
-        These terms govern your use of Meridian (the &quot;Service&quot;), an online study tool for the Indian National AI Olympiad (INAIO) Stage 1, operated by {SITE.operator} from {SITE.location} (&quot;we&quot;, &quot;us&quot;). By creating an account,
+        These terms govern your use of Meridian (the &quot;Service&quot;), an online study tool for the Indian National AI Olympiad (INAIO) Stage 1, operated by the Meridian team (&quot;we&quot;, &quot;us&quot;). By creating an account,
         purchasing a plan or using the Service, you agree to these terms. {SITE.disclaimer}
       </p>
 
@@ -98,7 +98,7 @@ export default function Terms() {
 
       <h2>14. Contact</h2>
       <p>
-        {SITE.operator}, {SITE.location}. Email: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. See also <Link href="/contact">Contact</Link>.
+        Email: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. See also <Link href="/contact">Contact</Link>.
       </p>
     </Legal>
   );

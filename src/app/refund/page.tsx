@@ -41,7 +41,7 @@ export default function Refund() {
 
       <h2>Contact</h2>
       <p>
-        {SITE.operator}, {SITE.location}. See <Link href="/contact">Contact</Link> and our <Link href="/terms">Terms of Service</Link>.
+        Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. See <Link href="/contact">Contact</Link> and our <Link href="/terms">Terms of Service</Link>.
       </p>
     </Legal>
   );

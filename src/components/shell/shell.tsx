@@ -74,7 +74,7 @@ export function Footer() {
       <div className="rule" />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-6">
         <p className="t-label">
-          Meridian · INAIO Stage 1 preparation · {SITE.location}. {SITE.disclaimer}
+          Meridian · INAIO Stage 1 preparation. {SITE.disclaimer}
         </p>
         <nav className="flex flex-wrap gap-x-5 gap-y-1 md:ml-auto" aria-label="Legal and policies">
           {LEGAL.map(([href, label]) => (

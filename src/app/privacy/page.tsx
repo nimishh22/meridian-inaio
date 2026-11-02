@@ -9,7 +9,7 @@ export default function Privacy() {
   return (
     <Legal title="Privacy Policy" updated="3 November 2026">
       <p>
-        This policy explains what Meridian collects, why, who processes it, and the choices you have. Meridian is operated by {SITE.operator} from {SITE.location}. We collect as little as possible: the free plan works fully without an account.
+        This policy explains what Meridian collects, why, who processes it, and the choices you have. We collect as little as possible: the free plan works fully without an account.
       </p>
 
       <h2>Data we collect</h2>

@@ -20,10 +20,7 @@ export default function Contact() {
           <p className="mt-4 text-[14px] text-ink-3">For billing, write from the email on your account and include your Razorpay payment ID if you have it.</p>
         </Panel>
         <Panel className="p-6">
-          <Label>Operator</Label>
-          <p className="mt-2 text-[17px]">{SITE.operator}</p>
-          <p className="mt-1 text-[15px] text-ink-2">{SITE.location}</p>
-          <Label className="mt-6">Policies</Label>
+          <Label>Policies</Label>
           <ul className="mt-2 space-y-1 text-[15px]">
             {[
               ["/pricing", "Pricing"],
