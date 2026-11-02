@@ -1,10 +1,10 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { DEBRIEF_COST, aiDailyLimit } from "@/lib/plans";
 import { TOPIC_BY_ID } from "@/content/syllabus";
 import { currentUser } from "@/lib/server/supabase";
 import { getTier } from "@/lib/server/entitlements";
 import { consumeAiQuota, refundAiQuota } from "@/lib/server/quota";
+import { aiConfigured, chat } from "@/lib/server/ai";
 
 const Row = z.object({ topic: z.string().max(64), c: z.number().int().min(0).max(100), n: z.number().int().min(1).max(100) });
 const Body = z.object({
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   if (!user) return Response.json({ error: "signin", message: "Sign in to request a debrief." }, { status: 401 });
   const tier = await getTier(user);
   if (tier !== "elite") return Response.json({ error: "upgrade", message: "AI mock debriefs are part of Architect (Elite)." }, { status: 403 });
-  if (!process.env.ANTHROPIC_API_KEY) return Response.json({ error: "unavailable", message: "AI is not configured on this deployment." }, { status: 503 });
+  if (!aiConfigured()) return Response.json({ error: "unavailable", message: "AI is not configured on this deployment." }, { status: 503 });
   let body: z.infer<typeof Body>;
   try {
     body = Body.parse(await req.json());
@@ -55,19 +55,9 @@ export async function POST(req: Request) {
 By difficulty (1 easiest, 3 hardest): ${body.byDiff.map((d) => `${d.d}: ${d.c}/${d.n}`).join(", ")}
 By station:
 ${lines}`;
-  const model = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
   try {
-    const client = new Anthropic();
-    const res = await client.messages.create({
-      model,
-      max_tokens: 800,
-      output_config: { effort: "low" },
-      ...(model.startsWith("claude-haiku") ? { thinking: { type: "disabled" as const } } : {}),
-      system: SYSTEM,
-      messages: [{ role: "user", content: stats }],
-    });
-    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n").trim();
-    if (res.stop_reason === "refusal" || !text) {
+    const text = await chat([{ role: "system", content: SYSTEM }, { role: "user", content: stats }], { maxTokens: 800 });
+    if (!text) {
       await refundAiQuota(user.id, DEBRIEF_COST);
       return Response.json({ error: "failed", message: "The debrief could not be generated. No messages were used." }, { status: 502 });
     }

@@ -7,17 +7,13 @@ const create = vi.fn();
 vi.mock("@/lib/server/supabase", () => ({ currentUser: async () => state.user }));
 vi.mock("@/lib/server/entitlements", () => ({ getTier: async () => state.tier }));
 vi.mock("@/lib/server/quota", () => ({ consumeAiQuota: async (_u: string, _c: number, limit: number) => (limit <= 0 ? { ok: false, reason: "exhausted" } : state.quota), refundAiQuota: (...a: unknown[]) => refund(...a) }));
-vi.mock("@anthropic-ai/sdk", () => {
-  class APIError extends Error {
-    status = 500;
+vi.mock("@/lib/server/ai", () => {
+  class AiError extends Error {
+    constructor(m: string, public status: number) {
+      super(m);
+    }
   }
-  class RateLimitError extends APIError {}
-  class Anthropic {
-    static APIError = APIError;
-    static RateLimitError = RateLimitError;
-    messages = { create };
-  }
-  return { default: Anthropic };
+  return { AiError, aiConfigured: () => !!process.env.AI_API_KEY, chat: (...a: unknown[]) => create(...a) };
 });
 
 const post = async (body: unknown) => {
@@ -32,7 +28,7 @@ describe("AI companion route: auth, tier and quota", () => {
     state.quota = { ok: true, used: 1 };
     refund.mockReset();
     create.mockReset();
-    process.env.ANTHROPIC_API_KEY = "test";
+    process.env.AI_API_KEY = "test";
   });
 
   it("401 for guests", async () => {
@@ -50,17 +46,17 @@ describe("AI companion route: auth, tier and quota", () => {
     expect(r.status).toBe(429);
     expect((await r.json()).message).toMatch(/15 AI messages for today/);
   });
-  it("answers with Haiku, 800 max tokens and at most 6 history turns", async () => {
+  it("answers with 800 max tokens and at most 6 history turns", async () => {
     state.user = { id: "u" };
     state.tier = "elite";
-    create.mockResolvedValue({ stop_reason: "end_turn", content: [{ type: "text", text: "Precision is TP/(TP+FP)." }] });
+    create.mockResolvedValue("Precision is TP/(TP+FP).");
     const history = Array.from({ length: 10 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: `turn ${i}` }));
     const r = await post({ message: "explain precision", history });
     expect(r.status).toBe(200);
-    const args = create.mock.calls[0][0];
-    expect(args.model).toBe("claude-haiku-5-5");
-    expect(args.max_tokens).toBe(800);
-    expect(args.messages).toHaveLength(7); // 6 history + current
+    const [messages, opts] = create.mock.calls[0];
+    expect(opts.maxTokens).toBe(800);
+    expect(messages).toHaveLength(8); // system + 6 history + current
+    expect(messages[0].role).toBe("system");
     expect((await r.json()).source).toBe("ai");
   });
   it("refunds the message when the AI call fails", async () => {

@@ -34,7 +34,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Supabase</strong>: authentication and database.</li>
         <li><strong>Razorpay</strong>: payment processing for paid plans. Razorpay handles your payment details under its own privacy policy.</li>
-        <li><strong>Anthropic</strong>: AI companion. When a paid user sends a message, that message, the relevant lesson or question context and the last few messages of the conversation are sent to Anthropic&apos;s API to generate a reply. We do not send your email or name with it.</li>
+        <li><strong>AI model provider</strong>: AI companion. When a paid user sends a message, that message, the relevant lesson or question context and the last few messages of the conversation are sent to a third-party AI model provider to generate a reply. We do not send your email, name or account ID with it.</li>
         <li><strong>Vercel</strong>: hosting, request logs, privacy-friendly analytics.</li>
       </ul>
 

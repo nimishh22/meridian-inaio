@@ -1,4 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { grounding, localAnswer } from "@/lib/companion";
 import { QUESTION_BY_ID } from "@/content/questions";
@@ -8,6 +7,7 @@ import { aiDailyLimit, PLANS } from "@/lib/plans";
 import { currentUser } from "@/lib/server/supabase";
 import { getTier } from "@/lib/server/entitlements";
 import { consumeAiQuota, refundAiQuota } from "@/lib/server/quota";
+import { aiConfigured, AiError, chat } from "@/lib/server/ai";
 
 /** History beyond this many turns is dropped server-side, whatever the client sends. */
 const MAX_HISTORY = 6;
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   const tier = await getTier(user);
   const limit = aiDailyLimit(tier);
   if (limit <= 0) return json(403, { error: "upgrade", tier, message: `AI answers are part of ${PLANS.pro.name} (Pro) and ${PLANS.elite.name} (Elite).` });
-  if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: "unavailable", message: "The AI companion is not configured on this deployment." });
+  if (!aiConfigured()) return json(503, { error: "unavailable", message: "The AI companion is not configured on this deployment." });
 
   const quota = await consumeAiQuota(user.id, 1, limit);
   if (!quota.ok)
@@ -70,30 +70,19 @@ export async function POST(req: Request) {
     .filter(Boolean)
     .join("\n\n");
 
-  const model = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
   const history = body.history.slice(-MAX_HISTORY);
 
   try {
-    const client = new Anthropic();
-    const res = await client.messages.create({
-      model,
-      max_tokens: 800,
-      output_config: { effort: "low" },
-      // Haiku accepts disabled thinking at low effort, which keeps the 800-token budget for the answer.
-      ...(model.startsWith("claude-haiku") ? { thinking: { type: "disabled" as const } } : {}),
-      system: SYSTEM,
-      messages: [...history, { role: "user", content: `${context}\n\nStudent: ${body.message}` }],
-    });
-    const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("\n").trim();
-    if (res.stop_reason === "refusal" || !text) {
+    const text = await chat([{ role: "system", content: SYSTEM }, ...history, { role: "user", content: `${context}\n\nStudent: ${body.message}` }], { maxTokens: 800 });
+    if (!text) {
       await refundAiQuota(user.id, 1);
       return Response.json({ ...localAnswer(ctx, body.message), used: quota.used - 1, limit });
     }
     return Response.json({ source: "ai", text, refs: localAnswer(ctx, body.message).refs, used: quota.used, limit });
   } catch (error) {
     await refundAiQuota(user.id, 1);
-    if (error instanceof Anthropic.RateLimitError) console.warn("companion: rate limited upstream");
-    else if (error instanceof Anthropic.APIError) console.error(`companion: API error ${error.status}`);
+    if (error instanceof AiError && error.status === 429) console.warn("companion: rate limited upstream");
+    else if (error instanceof AiError) console.error(`companion: provider error ${error.status}`);
     else console.error("companion: request failed");
     return Response.json({ ...localAnswer(ctx, body.message), used: quota.used - 1, limit });
   }

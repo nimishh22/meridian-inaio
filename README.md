@@ -33,8 +33,7 @@ Copy `.env.example` to `.env.local`. All variables are optional.
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL. Enables accounts, cloud sync and the opt-in leaderboard. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key. Safe in the browser; Row Level Security protects data. |
-| `ANTHROPIC_API_KEY` | Enables the AI companion (server-side route `/api/companion`). |
-| `ANTHROPIC_MODEL` | Optional override. Default `claude-haiku-5-5`. |
+| `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` | AI companion and mock debrief. Any OpenAI-compatible chat-completions provider; `AI_BASE_URL` defaults to Groq. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server only. Used for quotas, entitlements and webhooks. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_PRO_MONTHLY`, `RAZORPAY_PLAN_ELITE_MONTHLY` | Payments. See `.env.example`. |
 | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_OPERATOR_NAME`, `ADMIN_EMAIL` | Site, legal pages and admin access to `/audit`. |
@@ -192,7 +191,7 @@ Each mission has an objective, XP reward, estimated duration, difficulty and liv
 
 - **Bridge**: daily briefing, the Field map, missions, level, streak, weakest station, recall queue, exam milestones, next unlock.
 - **Companion**: drawer available everywhere.
-  - With `ANTHROPIC_API_KEY`: Claude, grounded in lesson excerpts. It is instructed never to invent official facts or questions.
+  - With `AI_API_KEY` and `AI_MODEL` set: an LLM via any OpenAI-compatible provider, grounded in lesson excerpts. It is instructed never to invent official facts or questions.
   - Without a key, or offline: library retrieval plus question hints and explanations.
 - **Calendar**: month grid, manual sessions (validated with React Hook Form and Zod), automatic study plan (prerequisite order, daily-minute budget, revision every third day, weekly mocks in the final month), mission deadlines, weekly load chart.
 - **Archive**: notes and formula cards with KaTeX preview and station links; bookmarked questions and lessons; search.

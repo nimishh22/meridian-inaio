@@ -61,7 +61,7 @@ export default function Terms() {
 
       <h2>6. AI companion disclaimer</h2>
       <p>
-        Paid plans include an AI companion that generates explanations using a third-party AI model (Anthropic). <strong>AI answers can be incomplete or wrong.</strong> They are a study aid, not an authority: check important points against the lessons and official
+        Paid plans include an AI companion that generates explanations using a third-party AI model provider. <strong>AI answers can be incomplete or wrong.</strong> They are a study aid, not an authority: check important points against the lessons and official
         sources. Daily message limits apply per plan. Do not use the companion, or any AI tool, during the INAIO examination, which INAIO prohibits.
       </p>
 

@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
-const SECRETS = "SUPABASE_SERVICE_ROLE_KEY|RAZORPAY_KEY_SECRET|RAZORPAY_WEBHOOK_SECRET|ANTHROPIC_API_KEY";
+const SECRETS = "SUPABASE_SERVICE_ROLE_KEY|RAZORPAY_KEY_SECRET|RAZORPAY_WEBHOOK_SECRET|AI_API_KEY";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -25,7 +25,6 @@ const eslintConfig = defineConfig([
           patterns: [{ group: ["@/lib/server/*", "**/lib/server/*", "./server/*", "../server/*"], message: "Server-only module: import it from route handlers or server components only." }],
           paths: [
             { name: "razorpay", message: "The Razorpay SDK uses the key secret: server code only (src/lib/server)." },
-            { name: "@anthropic-ai/sdk", message: "AI calls run in API routes only." },
           ],
         },
       ],
