@@ -41,7 +41,14 @@ export async function POST(req: Request) {
     if (!planId) return Response.json({ error: "unavailable", message: "Monthly plans are not configured yet." }, { status: 503 });
     const sub = await rzp.subscriptions.create({ plan_id: planId, total_count: 24, customer_notify: 1, notes });
     return Response.json({ ...common, kind: "subscription", subscriptionId: sub.id, description: `${plan.name} · ₹${plan.monthly}/month` });
-  } catch {
-    return Response.json({ error: "gateway", message: "Could not start checkout. Please try again." }, { status: 502 });
+  } catch (e) {
+    // Log Razorpay's reason (never credentials) so failures are diagnosable in Vercel logs.
+    const err = e as { statusCode?: number; error?: { code?: string; description?: string } };
+    console.error(`checkout: razorpay ${err.statusCode ?? "?"} ${err.error?.code ?? ""} ${err.error?.description ?? (e instanceof Error ? e.message : "")}`);
+    const auth = err.statusCode === 401;
+    return Response.json(
+      { error: auth ? "gateway-auth" : "gateway", message: auth ? "Payments are temporarily unavailable. Please try again later." : "Could not start checkout. Please try again." },
+      { status: 502 },
+    );
   }
 }
