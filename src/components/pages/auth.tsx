@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
@@ -12,6 +12,11 @@ import { useStore } from "@/lib/store";
 import { useTierStore } from "@/lib/entitlements";
 
 /** Only same-site relative paths are honoured as post-login destinations. */
+/** Where Supabase email links land: the callback sets the session, then continues to `next`. */
+function callbackUrl() {
+  return `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext())}`;
+}
+
 function safeNext() {
   const n = new URLSearchParams(window.location.search).get("next") ?? "/";
   return n.startsWith("/") && !n.startsWith("//") ? n : "/";
@@ -23,6 +28,11 @@ export function AuthView() {
   const update = useStore((s) => s.updateProfile);
   const [mode, setMode] = useState<"in" | "up">("in");
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("error") === "link") setMsg({ tone: "err", text: "That email link has expired or was already used. Sign in, or request a new link below." });
+    if (q.get("mode") === "forgot") setMsg({ tone: "ok", text: "Enter your account email and press Forgot password to get a new reset link." });
+  }, []);
   const {
     register,
     handleSubmit,
@@ -43,7 +53,7 @@ export function AuthView() {
   const onSubmit = async (v: z.infer<typeof AuthFormSchema>) => {
     setMsg(null);
     if (mode === "up") {
-      const { error, data } = await sb.auth.signUp({ email: v.email, password: v.password, options: { emailRedirectTo: `${location.origin}/operator` } });
+      const { error, data } = await sb.auth.signUp({ email: v.email, password: v.password, options: { emailRedirectTo: callbackUrl() } });
       if (error) return setMsg({ tone: "err", text: error.message });
       if (!data.session) return setMsg({ tone: "ok", text: "Check your inbox to confirm your email, then sign in." });
     } else {
@@ -55,10 +65,18 @@ export function AuthView() {
     router.push(safeNext());
   };
 
+  const forgot = async () => {
+    const email = getValues("email");
+    if (!AuthFormSchema.shape.email.safeParse(email).success) return setMsg({ tone: "err", text: "Enter your account email above, then press Forgot password." });
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/auth/callback?next=/auth/reset` });
+    // Same message whether or not the address exists, so accounts cannot be enumerated.
+    setMsg(error ? { tone: "err", text: error.message } : { tone: "ok", text: "If that email has an account, a reset link is on its way. Open it on this device." });
+  };
+
   const magic = async () => {
     const email = getValues("email");
     if (!AuthFormSchema.shape.email.safeParse(email).success) return setMsg({ tone: "err", text: "Enter a valid email first." });
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${location.origin}/operator` } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: callbackUrl() } });
     setMsg(error ? { tone: "err", text: error.message } : { tone: "ok", text: "Sign-in link sent. Open it on this device." });
   };
 
@@ -91,9 +109,14 @@ export function AuthView() {
             <button className="btn btn-primary" disabled={isSubmitting}>
               {mode === "in" ? "Sign in" : "Create account"}
             </button>
-            <button type="button" className="btn btn-ghost" onClick={magic}>
+            <button type="button" className="btn btn-ghost min-h-[44px]" onClick={magic}>
               Email me a link
             </button>
+            {mode === "in" && (
+              <button type="button" className="btn btn-ghost min-h-[44px]" onClick={forgot} data-testid="forgot-password">
+                Forgot password?
+              </button>
+            )}
           </div>
           {msg && <p className={msg.tone === "ok" ? "text-[14px] text-teal" : "text-[14px] text-rust"}>{msg.text}</p>}
           <p className="text-[12.5px] text-ink-3">

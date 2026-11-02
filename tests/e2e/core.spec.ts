@@ -11,6 +11,20 @@ test.describe("guest mode and persistence", () => {
     await expect(page.getByTestId("mission")).toHaveCount(3);
   });
 
+  test("a call sign is required (no default username)", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("begin-guest").click();
+    await expect(page.getByText(/Choose a call sign/)).toBeVisible();
+    await expect(page.getByTestId("primary-action")).toHaveCount(0);
+  });
+
+  test("landing shows a pricing teaser and Start free CTA", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("start-free")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Free to learn/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Compare plans" })).toHaveAttribute("href", "/pricing");
+  });
+
   test("invalid call sign is rejected by validation", async ({ page }) => {
     await page.goto("/");
     await page.fill("#handle", "bad name!");

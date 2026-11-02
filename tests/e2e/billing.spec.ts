@@ -37,6 +37,21 @@ test.describe("pricing page", () => {
   });
 });
 
+test.describe("SEO and auth surfaces", () => {
+  test("robots, sitemap, manifest and OG image are served", async ({ request }) => {
+    expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
+    expect(await (await request.get("/sitemap.xml")).text()).toContain("/field/bayes");
+    expect((await (await request.get("/manifest.webmanifest")).json()).short_name).toBe("Meridian");
+    const og = await request.get("/opengraph-image");
+    expect(og.headers()["content-type"]).toContain("image/png");
+    expect((await request.get("/apple-icon")).status()).toBe(200);
+  });
+  test("auth callback without a code redirects back to sign-in with an error", async ({ page }) => {
+    await page.goto("/auth/callback");
+    await expect(page).toHaveURL(/\/auth\?error=/);
+  });
+});
+
 test.describe("free-tier upgrade cards", () => {
   test("locked drill modes show a clean upgrade card with price and CTA", async ({ page }) => {
     await onboard(page);

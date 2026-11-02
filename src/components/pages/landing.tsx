@@ -10,6 +10,7 @@ import { topicSnapshot } from "@/lib/engine/analysis";
 import { daysBetween, dayKey } from "@/lib/engine/util";
 import { cloudEnabled } from "@/lib/supabase";
 import { ProfileSchema } from "@/lib/schema";
+import { PLANS } from "@/lib/plans";
 import { FieldMap } from "../field-map";
 import { PracticeCard } from "../question";
 import { MeridianMark } from "../shell/nav";
@@ -31,8 +32,8 @@ export function Landing() {
               Sign in
             </Link>
           )}
-          <a href="#begin" className="btn btn-sm btn-primary">
-            Begin
+          <a href="#begin" className="btn btn-sm btn-primary min-h-[40px]">
+            Start free
           </a>
         </nav>
       </header>
@@ -59,8 +60,8 @@ export function Landing() {
             Meridian maps the official INAIO Stage 1 syllabus as a field of stations you survey one by one: a lesson, a knowledge check, drills that remember what you forget, and a timed exam room. Your progress is the map.
           </motion.p>
           <motion.div className="mt-10 flex flex-wrap gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}>
-            <a href="#begin" className="btn btn-primary">
-              Begin as guest
+            <a href="#begin" className="btn btn-primary min-h-[44px]" data-testid="start-free">
+              Start free
             </a>
             <a href="#try" className="btn">
               Try a real question first
@@ -82,6 +83,7 @@ export function Landing() {
       <TryOne />
       <Loop />
       <Honesty />
+      <PricingTeaser />
       <Begin />
       <Footer />
     </div>
@@ -222,18 +224,53 @@ function Honesty() {
 
 /* ---------------------------------------- onboarding ---------------------------------------- */
 
+function PricingTeaser() {
+  const tiers = ["free", "pro", "elite"] as const;
+  return (
+    <section className="border-t border-line px-5 py-24 md:px-10" aria-labelledby="pricing-teaser">
+      <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-end">
+        <div>
+          <p className="t-label mb-4">Pricing</p>
+          <h2 id="pricing-teaser" className="t-display text-[40px] md:text-[56px]">
+            Free to learn. <em>Priced for students.</em>
+          </h2>
+          <p className="t-body mt-5">Every lesson, check and spaced revision is free, forever. Upgrade only when you want unlimited practice, every mock and AI help.</p>
+          <Link href="/pricing" className="btn mt-8 min-h-[44px]">
+            Compare plans
+          </Link>
+        </div>
+        <ul className="grid gap-px border border-line bg-line sm:grid-cols-3">
+          {tiers.map((t) => {
+            const p = PLANS[t];
+            return (
+              <li key={t} className={p.highlight ? "bg-bg-2 p-5" : "bg-bg-1 p-5"}>
+                <p className="t-label">{p.rank}</p>
+                <p className="t-display mt-1 text-[30px]">{p.name}</p>
+                <p className="t-num mt-3 text-[28px] leading-none">{t === "free" ? "₹0" : `₹${p.pass}`}</p>
+                <p className="t-label mt-1">{t === "free" ? "forever" : `Stage 1 Pass · or ₹${p.monthly}/mo`}</p>
+                <p className="mt-3 text-[13.5px] text-ink-2">{p.tagline}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Begin() {
   const profile = useStore((s) => s.profile);
   const update = useStore((s) => s.updateProfile);
   const ensureMissions = useStore((s) => s.ensureMissions);
-  const [handle, setHandle] = useState(profile.handle === "operator" ? "" : profile.handle);
+  const [handle, setHandle] = useState(profile.handle === "operator" ? "" : profile.handle); // "operator" is the unset placeholder
   const [exam, setExam] = useState(profile.examDate);
   const [mins, setMins] = useState(profile.dailyMinutes);
   const [err, setErr] = useState<string | null>(null);
 
   const begin = (e: React.FormEvent) => {
     e.preventDefault();
-    const next = { ...profile, handle: handle.trim() || "operator", examDate: exam, dailyMinutes: Number(mins), onboarded: true };
+    if (!handle.trim()) return setErr("Choose a call sign. It is how Meridian greets you, and what appears if you join the leaderboard.");
+    const next = { ...profile, handle: handle.trim(), examDate: exam, dailyMinutes: Number(mins), onboarded: true };
     const v = ProfileSchema.safeParse(next);
     if (!v.success) return setErr(v.error.issues[0]?.message ?? "Check your details");
     update(next);
@@ -257,7 +294,8 @@ function Begin() {
             <label htmlFor="handle" className="t-label mb-2 block">
               Call sign
             </label>
-            <input id="handle" className="field-input" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="e.g. vega_07" maxLength={24} />
+            <input id="handle" className="field-input" value={handle} onChange={(e) => setHandle(e.target.value)} placeholder="e.g. vega_07" maxLength={24} aria-required="true" autoComplete="nickname" />
+            <p className="mt-1.5 text-[12.5px] text-ink-3">2 to 24 letters, numbers, dots, dashes or underscores. No real name needed.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
@@ -279,10 +317,14 @@ function Begin() {
               </select>
             </div>
           </div>
-          {err && <p className="text-[14px] text-rust">{err}</p>}
+          {err && (
+            <p role="alert" className="text-[14px] text-rust">
+              {err}
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button className="btn btn-primary" data-testid="begin-guest">
-              Enter the field
+            <button className="btn btn-primary min-h-[44px]" data-testid="begin-guest">
+              Start free
             </button>
             {cloudEnabled() && (
               <Link href="/auth" className="btn btn-ghost">

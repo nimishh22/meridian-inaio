@@ -47,7 +47,7 @@ function Inner() {
         <Stat label="Mocks" value={s.mocks.length} note={s.mocks.length ? `Best ${Math.max(...s.mocks.map((m) => Math.round((m.score / m.max) * 100)))}%` : "none yet"} />
       </Panel>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] [&>*]:min-w-0">
         <Panel className="p-5 md:p-6">
           <Label>Consistency · last 20 weeks</Label>
           <Heatmap />
@@ -58,7 +58,7 @@ function Inner() {
         </Panel>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0">
         <Panel className="p-5 md:p-6">
           <Label>Mastery by station</Label>
           <div className="mt-4 space-y-5">

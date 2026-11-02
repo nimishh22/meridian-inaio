@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/field/[topic]">): Promise<Metadata> {
   const { topic } = await params;
   const t = TOPIC_BY_ID[topic];
-  return { title: t ? `${t.code} ${t.title}` : "Station" };
+  return t ? { title: `${t.code} ${t.title}`, description: t.blurb, alternates: { canonical: `/field/${t.id}` } } : { title: "Station" };
 }
 
 export default async function Page({ params }: PageProps<"/field/[topic]">) {
